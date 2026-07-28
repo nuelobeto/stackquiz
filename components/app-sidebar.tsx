@@ -14,41 +14,13 @@ import {
 import Link from "next/link"
 import { Code2Icon } from "lucide-react"
 import Image from "next/image"
-
-interface INavMain {
-  title: string
-  url: string
-  icon: string
-}
-
-const navMain: INavMain[] = [
-  {
-    title: "JavaScript",
-    url: "#",
-    icon: "JavaScript-logo.png",
-  },
-  {
-    title: "TypeScript",
-    url: "#",
-    icon: "typescript-logo.svg",
-  },
-  {
-    title: "React",
-    url: "#",
-    icon: "react-icon.webp",
-  },
-  {
-    title: "Next",
-    url: "#",
-    icon: "next-logo.jpeg",
-  },
-]
+import { STACKS } from "@/lib/stacks"
 
 export const AppSidebar = () => {
   return (
     <Sidebar>
       <SidebarHeader className="flex h-14 flex-row items-center border-b">
-        <Link href="" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <span className="flex items-center justify-center rounded-md bg-primary p-1.5">
             <Code2Icon className="h-4.5 w-4.5" />
           </span>
@@ -61,17 +33,17 @@ export const AppSidebar = () => {
         <SidebarGroup>
           <SidebarGroupContent className="flex flex-col py-2">
             <SidebarMenu className="gap-1">
-              {navMain.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton tooltip={item.title} className="h-10">
+              {STACKS.map((stack) => (
+                <SidebarMenuItem key={stack.title}>
+                  <SidebarMenuButton tooltip={stack.title} className="h-10">
                     <Image
-                      src={`/images/${item.icon}`}
-                      alt={item.title}
+                      src={`/images/${stack.icon}`}
+                      alt={stack.title}
                       width={24}
                       height={24}
                       className="h-6 w-6 min-w-6 rounded-sm"
                     />
-                    <span>{item.title}</span>
+                    <span>{stack.title}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

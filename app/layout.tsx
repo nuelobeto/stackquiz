@@ -3,8 +3,8 @@ import { Geist_Mono, Inter } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import { SidebarProvider } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
+// import { SidebarProvider } from "@/components/ui/sidebar"
+// import { AppSidebar } from "@/components/app-sidebar"
 import { AppTopbar } from "@/components/app-topbar"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
@@ -32,13 +32,13 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <SidebarProvider>
-            <AppSidebar />
-            <div className="relative w-full">
-              <AppTopbar />
-              <main>{children}</main>
-            </div>
-          </SidebarProvider>
+          {/* <SidebarProvider> */}
+          {/* <AppSidebar /> */}
+          <div className="relative w-full min-w-0">
+            <AppTopbar />
+            <main className="px-4 py-12">{children}</main>
+          </div>
+          {/* </SidebarProvider> */}
         </ThemeProvider>
       </body>
     </html>
