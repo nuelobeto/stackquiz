@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
@@ -13,6 +14,31 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://stackquiz-two.vercel.app"),
+  title: {
+    default: "StackQuiz — Test Your Dev Stack Knowledge",
+    template: "%s | StackQuiz",
+  },
+  description:
+    "StackQuiz helps developers sharpen their skills with interactive quizzes across languages, frameworks, and tools.",
+  keywords: [
+    "dev quiz",
+    "programming quiz",
+    "coding trivia",
+    "software developer quiz",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
+}
 
 export default function RootLayout({
   children,

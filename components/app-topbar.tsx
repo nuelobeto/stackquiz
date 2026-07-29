@@ -3,7 +3,7 @@
 import { useTheme } from "next-themes"
 import { Button } from "./ui/button"
 // import { SidebarTrigger } from "./ui/sidebar"
-import { Code2Icon, MoonIcon, RotateCcw, SunIcon } from "lucide-react"
+import { MoonIcon, RotateCcw, SunIcon } from "lucide-react"
 import Link from "next/link"
 import { useQuizStore } from "@/lib/store/quiz-store"
 import {
@@ -18,6 +18,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { useState } from "react"
+import { Logo } from "./logo"
 
 export const AppTopbar = () => {
   const [openResetDialog, setOpenResetDialog] = useState(false)
@@ -39,9 +40,7 @@ export const AppTopbar = () => {
       <div className="flex items-center gap-2">
         {/* <SidebarTrigger /> */}
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex items-center justify-center rounded-md bg-primary p-1.5">
-            <Code2Icon className="h-4.5 w-4.5" />
-          </span>
+          <Logo />
           <span className="font-bold group-data-[collapsible=icon]:hidden">
             StackQuiz
           </span>
