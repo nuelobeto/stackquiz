@@ -1376,4 +1376,2618 @@ export const JAVASCRIPT_QUESTIONS: IQuizQuestion[] = [
     explanation:
       "Using `Error` (or its subclasses) for custom exceptions gives a uniform interface (`.name`, `.message`) whether the error originated from your own code or from a built-in JavaScript operation.",
   },
+  {
+    id: "js-88",
+    question:
+      "In `for (initialization; condition; afterthought) statement`, what is the exact ORDER of operations when the loop executes?",
+    options: [
+      "1) `initialization` runs once, 2) `condition` is evaluated (loop exits if false), 3) `statement` executes, 4) `afterthought` runs, 5) control returns to step 2",
+      "1) `afterthought`, 2) `condition`, 3) `statement`, 4) `initialization`",
+      "`initialization`, `afterthought`, and `condition` all run once before `statement` executes in a loop",
+      "`statement` always runs before `condition` is checked, regardless of the loop type",
+    ],
+    answer:
+      "1) `initialization` runs once, 2) `condition` is evaluated (loop exits if false), 3) `statement` executes, 4) `afterthought` runs, 5) control returns to step 2",
+    answerIndex: 0,
+    explanation:
+      "This is the precise execution order MDN describes for `for` loops: initialize once, then repeatedly check the condition, run the body, and run the afterthought before re-checking.",
+  },
+  {
+    id: "js-89",
+    question:
+      "What happens if the `condition` expression in a `for` loop is OMITTED entirely, e.g. `for (let i = 0; ; i++)`?",
+    options: [
+      "It causes a `SyntaxError`",
+      "The condition is ASSUMED to be `true`, meaning the loop runs indefinitely unless stopped some other way (like `break`)",
+      "The loop never executes at all",
+      "It defaults to checking `i < Infinity`",
+    ],
+    answer:
+      "The condition is ASSUMED to be `true`, meaning the loop runs indefinitely unless stopped some other way (like `break`)",
+    answerIndex: 1,
+    explanation:
+      "An omitted condition expression is treated as always-true, effectively creating an infinite loop unless something else (like `break`) terminates it.",
+  },
+  {
+    id: "js-90",
+    question:
+      "In a `do...while` loop, is the loop body GUARANTEED to execute at least once, even if the condition is false from the start?",
+    options: [
+      "No, the condition is always checked first",
+      "Yes — `statement` is ALWAYS executed ONCE BEFORE the condition is checked; only after that first execution does the condition determine whether to repeat",
+      "It depends on whether the condition uses `<` or `<=`",
+      "Only if the condition is a literal `true`",
+    ],
+    answer:
+      "Yes — `statement` is ALWAYS executed ONCE BEFORE the condition is checked; only after that first execution does the condition determine whether to repeat",
+    answerIndex: 1,
+    explanation:
+      "This is the defining characteristic of `do...while` versus `while`: the body runs at least once regardless of the initial condition value, since the check happens AFTER the first execution.",
+  },
+  {
+    id: "js-91",
+    question:
+      "How does a `while` loop's condition-checking timing differ from `do...while`'s?",
+    options: [
+      "In a `while` loop, the condition is tested BEFORE `statement` executes each time — if the condition is false from the very start, `statement` never runs at all, unlike `do...while`",
+      "They're identical in every respect",
+      "`while` checks the condition after each iteration, just like `do...while`",
+      "`while` loops always run at least twice",
+    ],
+    answer:
+      "In a `while` loop, the condition is tested BEFORE `statement` executes each time — if the condition is false from the very start, `statement` never runs at all, unlike `do...while`",
+    answerIndex: 0,
+    explanation:
+      "This is the key contrast: `while` may execute its body zero times if the condition starts false, while `do...while` always executes at least once.",
+  },
+  {
+    id: "js-92",
+    question:
+      'What must you ensure to AVOID an infinite loop with a `while` statement, per the warning example `while (true) { console.log("Hello, world!"); }`?',
+    options: [
+      "The condition must EVENTUALLY become `false` at some point during the loop's execution — otherwise the loop never terminates",
+      "The loop body must always contain a `console.log` call",
+      "The condition must always start as `false`",
+      "Infinite loops are impossible to write in JavaScript",
+    ],
+    answer:
+      "The condition must EVENTUALLY become `false` at some point during the loop's execution — otherwise the loop never terminates",
+    answerIndex: 0,
+    explanation:
+      "MDN explicitly warns against infinite loops, noting that the loop's condition must have some mechanism for eventually becoming false (unless intentionally combined with an internal `break`).",
+  },
+  {
+    id: "js-93",
+    question:
+      "What is a 'labeled statement', e.g. `label: statement`, and what can `label` be?",
+    options: [
+      "A statement given an IDENTIFIER that lets you refer to it elsewhere in the program (e.g. with `break`/`continue`) — `label` may be any JavaScript identifier that is NOT a reserved word",
+      "A special comment syntax with no runtime effect",
+      "A way to name a variable for debugging purposes only",
+      "A syntax only usable with `switch` statements",
+    ],
+    answer:
+      "A statement given an IDENTIFIER that lets you refer to it elsewhere in the program (e.g. with `break`/`continue`) — `label` may be any JavaScript identifier that is NOT a reserved word",
+    answerIndex: 0,
+    explanation:
+      "Labels are primarily used to give `break`/`continue` a specific target when working with nested loops.",
+  },
+  {
+    id: "js-94",
+    question:
+      "What is the difference between `break;` (without a label) and `break label;` (with a label)?",
+    options: [
+      "`break;` terminates the INNERMOST enclosing loop or `switch`; `break label;` terminates the SPECIFIC labeled statement, which could be an OUTER loop",
+      "Both behave identically regardless of a label",
+      "`break;` always terminates the entire program",
+      "`break label;` can only be used inside `switch` statements",
+    ],
+    answer:
+      "`break;` terminates the INNERMOST enclosing loop or `switch`; `break label;` terminates the SPECIFIC labeled statement, which could be an OUTER loop",
+    answerIndex: 0,
+    explanation:
+      "Labeled `break` is specifically useful for exiting an OUTER loop from within a NESTED inner loop, which a plain unlabeled `break` couldn't do (it would only exit the innermost loop).",
+  },
+  {
+    id: "js-95",
+    question:
+      "In the nested-loop example with `labelCancelLoops: while (true) { ... while (true) { ... if (z === 10 && x === 10) { break labelCancelLoops; } else if (z === 10) { break; } } }`, what's the difference between the two `break` statements used?",
+    options: [
+      "`break labelCancelLoops;` exits BOTH the inner and outer loop entirely (jumping past the labeled statement); the plain `break;` only exits the INNER loop, letting the outer loop continue",
+      "Both `break` statements do exactly the same thing",
+      "`break;` exits both loops; `break labelCancelLoops;` only exits the inner loop",
+      "Labeled breaks can only be used with `for` loops, not `while`",
+    ],
+    answer:
+      "`break labelCancelLoops;` exits BOTH the inner and outer loop entirely (jumping past the labeled statement); the plain `break;` only exits the INNER loop, letting the outer loop continue",
+    answerIndex: 0,
+    explanation:
+      "This demonstrates the practical use case for labeled `break`: escaping multiple levels of nested loops at once, versus a plain `break` only escaping the immediately-enclosing loop.",
+  },
+  {
+    id: "js-96",
+    question:
+      "What does the `continue` statement do (WITHOUT a label) inside a loop, and how does it differ from `break`?",
+    options: [
+      "It terminates the CURRENT ITERATION of the innermost enclosing loop and continues with the NEXT iteration — unlike `break`, it does NOT terminate the loop's execution entirely",
+      "It behaves identically to `break`",
+      "It terminates the entire loop, same as `break`",
+      "It restarts the loop from its very first iteration",
+    ],
+    answer:
+      "It terminates the CURRENT ITERATION of the innermost enclosing loop and continues with the NEXT iteration — unlike `break`, it does NOT terminate the loop's execution entirely",
+    answerIndex: 0,
+    explanation:
+      "`continue` skips the REST of the current iteration's body but lets the loop keep going, whereas `break` exits the loop completely.",
+  },
+  {
+    id: "js-97",
+    question:
+      "When `continue` is used inside a `while` loop, where does execution jump to? And inside a `for` loop?",
+    options: [
+      "In a `while` loop, it jumps BACK to the CONDITION check; in a `for` loop, it jumps to the INCREMENT/UPDATE (afterthought) EXPRESSION",
+      "In both loop types, it jumps directly back to the very top of the entire loop, skipping the condition entirely",
+      "It always restarts the whole program",
+      "It jumps to the `initialization` expression in both cases",
+    ],
+    answer:
+      "In a `while` loop, it jumps BACK to the CONDITION check; in a `for` loop, it jumps to the INCREMENT/UPDATE (afterthought) EXPRESSION",
+    answerIndex: 0,
+    explanation:
+      "This distinction matters practically: in a `for` loop, `continue` still lets the increment expression (like `i++`) run before re-checking the condition, avoiding an accidental infinite loop.",
+  },
+  {
+    id: "js-98",
+    question:
+      "In `let i = 0; let n = 0; while (i < 5) { i++; if (i === 3) { continue; } n += i; console.log(n); }`, what values does `n` end up logging?",
+    options: [
+      "`1, 3, 6, 10, 15`",
+      "`1, 3, 7, 12` — because when `i === 3`, `continue` skips the `n += i;` and `console.log(n);` lines for that iteration",
+      "`1, 2, 3, 4, 5`",
+      "It causes an infinite loop",
+    ],
+    answer:
+      "`1, 3, 7, 12` — because when `i === 3`, `continue` skips the `n += i;` and `console.log(n);` lines for that iteration",
+    answerIndex: 1,
+    explanation:
+      "Since `i=3` triggers `continue` (skipping the addition and log for that pass), `n` accumulates `1, (skip 3), 1+3=... ` — matching MDN's stated output of `1 3 7 12`, versus `1,3,6,10,15` if the `continue` were removed.",
+  },
+  {
+    id: "js-99",
+    question:
+      "What does `for (variable in object) statement` — the `for...in` statement — iterate over?",
+    options: [
+      "All the ENUMERABLE PROPERTIES of an object, executing the statement for each distinct property NAME",
+      "The numeric indices of an array only",
+      "The values of an iterable, like `for...of`",
+      "Only the object's own methods, excluding data properties",
+    ],
+    answer:
+      "All the ENUMERABLE PROPERTIES of an object, executing the statement for each distinct property NAME",
+    answerIndex: 0,
+    explanation:
+      "`for...in` iterates over property KEYS (names), not values — this is a key distinction from `for...of`.",
+  },
+  {
+    id: "js-100",
+    question:
+      "Why does MDN advise AGAINST using `for...in` to iterate over ARRAY elements?",
+    options: [
+      "Because `for...in` will also return the names of any USER-DEFINED PROPERTIES added to the array (not just its numeric indices), if the array object has been modified with custom properties/methods",
+      "Because `for...in` doesn't work on arrays at all",
+      "Because `for...in` is significantly slower for numeric iteration",
+      "Because `for...in` only works on arrays with fewer than 100 elements",
+    ],
+    answer:
+      "Because `for...in` will also return the names of any USER-DEFINED PROPERTIES added to the array (not just its numeric indices), if the array object has been modified with custom properties/methods",
+    answerIndex: 0,
+    explanation:
+      'Since arrays are objects, adding a custom property like `arr.foo = "hello"` means `for...in` would also yield `"foo"` alongside the numeric index keys — a traditional indexed `for` loop is recommended instead.',
+  },
+  {
+    id: "js-101",
+    question:
+      "What does `for (variable of iterable) statement` — the `for...of` statement — iterate over, and what kinds of objects does it work with?",
+    options: [
+      "It iterates over the VALUES of ITERABLE objects (like `Array`, `Map`, `Set`, the `arguments` object, etc.), invoking a custom iteration hook",
+      "It only works with plain objects, not arrays",
+      "It iterates over property NAMES, same as `for...in`",
+      "It only works with `Map` and `Set`, not `Array`",
+    ],
+    answer:
+      "It iterates over the VALUES of ITERABLE objects (like `Array`, `Map`, `Set`, the `arguments` object, etc.), invoking a custom iteration hook",
+    answerIndex: 0,
+    explanation:
+      "`for...of` relies on the iterable protocol (`Symbol.iterator`) and yields VALUES, in contrast to `for...in`'s enumeration of property KEYS.",
+  },
+  {
+    id: "js-102",
+    question:
+      'Given `const arr = [3, 5, 7]; arr.foo = "hello";`, what does `for (const i in arr)` log, versus `for (const i of arr)`?',
+    options: [
+      '`for...in` logs `"0" "1" "2" "foo"` (property NAMES, including the custom `foo` property); `for...of` logs `3 5 7` (the actual array VALUES, ignoring `foo`)',
+      "Both loops log the same values: `3 5 7`",
+      '`for...in` logs `3 5 7`; `for...of` logs `"0" "1" "2" "foo"`',
+      "Both loops throw an error because of the custom `foo` property",
+    ],
+    answer:
+      '`for...in` logs `"0" "1" "2" "foo"` (property NAMES, including the custom `foo` property); `for...of` logs `3 5 7` (the actual array VALUES, ignoring `foo`)',
+    answerIndex: 0,
+    explanation:
+      "This directly illustrates the key/value distinction: `for...in` picks up ALL enumerable property names (including the custom `foo`), while `for...of` only iterates the array's actual iterable elements.",
+  },
+  {
+    id: "js-103",
+    question:
+      "Can `for...of` (and `for...in`) be combined with DESTRUCTURING, e.g. `for (const [key, val] of Object.entries(obj))`?",
+    options: [
+      "No, destructuring isn't supported in loop variable positions",
+      "Yes — you can, for example, simultaneously loop over an object's keys and values by destructuring the `[key, value]` pairs returned by `Object.entries()`",
+      "Yes, but only with `for...in`, never `for...of`",
+      "Yes, but only for arrays, never plain objects",
+    ],
+    answer:
+      "Yes — you can, for example, simultaneously loop over an object's keys and values by destructuring the `[key, value]` pairs returned by `Object.entries()`",
+    answerIndex: 1,
+    explanation:
+      "`Object.entries(obj)` produces an array of `[key, value]` pairs, which `for...of` can then destructure directly into separate `key` and `val` variables per iteration.",
+  },
+  {
+    id: "js-104",
+    question:
+      "For a procedure to qualify as a 'function' in JavaScript (per MDN's definition), what must be true?",
+    options: [
+      "It should take some INPUT and return an OUTPUT, where there is some OBVIOUS RELATIONSHIP between the input and output",
+      "It must always be declared at the top level of a file",
+      "It must never modify any external state",
+      "It must always return a numeric value",
+    ],
+    answer:
+      "It should take some INPUT and return an OUTPUT, where there is some OBVIOUS RELATIONSHIP between the input and output",
+    answerIndex: 0,
+    explanation:
+      "MDN distinguishes a 'function' from a general 'procedure' by this input-output relationship requirement.",
+  },
+  {
+    id: "js-105",
+    question:
+      'In `function myFunc(theObject) { theObject.make = "Toyota"; }`, why does `myCar.make` change to `"Toyota"` after calling `myFunc(myCar)`, even though parameters are \'passed by value\'?',
+    options: [
+      "Because when an OBJECT is passed, the parameter holds a reference/value that still points to the SAME underlying object — mutating the object's PROPERTIES through that reference is visible outside the function, even though reassigning the parameter itself wouldn't be",
+      "Because objects are always passed by reference in JavaScript, contradicting the 'pass by value' rule entirely",
+      "Because `myFunc` secretly returns a new object",
+      'This is actually incorrect; `myCar.make` would remain `"Honda"`',
+    ],
+    answer:
+      "Because when an OBJECT is passed, the parameter holds a reference/value that still points to the SAME underlying object — mutating the object's PROPERTIES through that reference is visible outside the function, even though reassigning the parameter itself wouldn't be",
+    answerIndex: 0,
+    explanation:
+      "This is the classic 'pass by value, but the value can be a reference' behavior: reassigning the parameter to a NEW object wouldn't affect the caller, but mutating the SAME object's properties does.",
+  },
+  {
+    id: "js-106",
+    question:
+      "Similarly, why does `myFunc(arr)` with `function myFunc(theArr) { theArr[0] = 30; }` change `arr[0]` outside the function?",
+    options: [
+      "Because arrays behave the same way as objects here — mutating an ARRAY ELEMENT through the passed reference is visible to the caller, just like mutating an object property",
+      "Because arrays are a special primitive type unlike objects",
+      "Because `theArr[0] = 30` creates a brand-new array",
+      "This is incorrect; `arr[0]` stays `45`",
+    ],
+    answer:
+      "Because arrays behave the same way as objects here — mutating an ARRAY ELEMENT through the passed reference is visible to the caller, just like mutating an object property",
+    answerIndex: 0,
+    explanation:
+      "Arrays are objects in JavaScript, so the same reference-mutation behavior applies to modifying array elements as it does to modifying object properties.",
+  },
+  {
+    id: "js-107",
+    question:
+      "What advantage does giving a NAME to a function EXPRESSION (like `const factorial = function fac(n) {...};`) provide, beyond an anonymous function expression?",
+    options: [
+      "It allows the function to refer to ITSELF (e.g. for recursion, using `fac`), and makes it easier to identify the function in a debugger's STACK TRACES",
+      "It has no practical benefit and is purely stylistic",
+      "It automatically makes the function hoisted like a declaration",
+      "It changes the function's `this` binding",
+    ],
+    answer:
+      "It allows the function to refer to ITSELF (e.g. for recursion, using `fac`), and makes it easier to identify the function in a debugger's STACK TRACES",
+    answerIndex: 0,
+    explanation:
+      "Even though the function is assigned to `factorial`, the internal name `fac` remains usable within the function body for self-reference, and shows up more clearly in stack traces/debuggers.",
+  },
+  {
+    id: "js-108",
+    question:
+      "Besides `function` declarations/expressions, what other mechanism does MDN mention for creating functions dynamically from a STRING at runtime, similar to `eval()`?",
+    options: [
+      "The `Function` CONSTRUCTOR",
+      "`JSON.parse()`",
+      "`Object.create()`",
+      "There is no such mechanism in JavaScript",
+    ],
+    answer: "The `Function` CONSTRUCTOR",
+    answerIndex: 0,
+    explanation:
+      "The `Function` constructor lets you build a function from string source code at runtime, described as being similar in spirit to `eval()`.",
+  },
+  {
+    id: "js-109",
+    question:
+      "What is a 'method', as distinguished from a plain function, per this page?",
+    options: [
+      "A method is a FUNCTION that is a PROPERTY of an OBJECT",
+      "A method is any function that returns a value",
+      "A method is a function that must be declared with `function`, not as an expression",
+      "A method is a synonym for a class constructor",
+    ],
+    answer: "A method is a FUNCTION that is a PROPERTY of an OBJECT",
+    answerIndex: 0,
+    explanation:
+      "This is the terminology distinction MDN draws: a 'method' is specifically a function attached to an object as one of its properties.",
+  },
+  {
+    id: "js-110",
+    question:
+      "Does DEFINING a function (e.g. `function square(number) {...}`) also EXECUTE it?",
+    options: [
+      "Yes, defining a function automatically runs it once",
+      "No — defining a function only NAMES it and specifies what to do WHEN it's called; the function must be CALLED separately to actually execute its statements",
+      "Yes, but only for function expressions, not declarations",
+      "It depends on whether the function has parameters",
+    ],
+    answer:
+      "No — defining a function only NAMES it and specifies what to do WHEN it's called; the function must be CALLED separately to actually execute its statements",
+    answerIndex: 1,
+    explanation:
+      "Definition and execution are separate steps: `function square(number) {...}` just declares the function; `square(5)` is what actually runs it.",
+  },
+  {
+    id: "js-111",
+    question:
+      "Where must a function's DECLARATION be located for it to be 'in scope' when called, and does this conflict with function hoisting?",
+    options: [
+      "Functions must be in scope when called, but a function DECLARATION can be hoisted — meaning it can appear BELOW the call in the source code and still work, since the whole declaration is hoisted to the top of its scope",
+      "The declaration must always appear physically ABOVE every call site in the source code",
+      "Function scope has nothing to do with hoisting",
+      "Functions can be called from any scope regardless of where they're declared, even unrelated files",
+    ],
+    answer:
+      "Functions must be in scope when called, but a function DECLARATION can be hoisted — meaning it can appear BELOW the call in the source code and still work, since the whole declaration is hoisted to the top of its scope",
+    answerIndex: 0,
+    explanation:
+      "The scoping requirement and hoisting behavior work together: as long as the declaration is somewhere within the same scope (function or top-level program), hoisting makes the physical ordering irrelevant.",
+  },
+  {
+    id: "js-112",
+    question:
+      "What are `call()` and `apply()`, per MDN, and why are they useful?",
+    options: [
+      "METHODS available on function objects (since functions ARE objects) that let you invoke a function DYNAMICALLY and control what `this` context the function call uses",
+      "Built-in operators for arithmetic",
+      "Special keywords reserved only for class methods",
+      "Methods only usable with arrow functions",
+    ],
+    answer:
+      "METHODS available on function objects (since functions ARE objects) that let you invoke a function DYNAMICALLY and control what `this` context the function call uses",
+    answerIndex: 0,
+    explanation:
+      "Since functions are themselves objects with their own methods, `call()`/`apply()` provide a way to invoke a function with an explicitly specified `this` value and arguments.",
+  },
+  {
+    id: "js-113",
+    question:
+      "Why does `console.log(square(5)); function square(n) { return n * n; }` run WITHOUT error, calling `square` BEFORE its declaration appears?",
+    options: [
+      "Because the JavaScript interpreter HOISTS the ENTIRE function declaration (not just its name) to the TOP of the current scope — effectively as if the function were declared first",
+      "Because `console.log` delays execution until the whole script finishes parsing",
+      "Because this is actually a bug that will eventually be fixed",
+      "Because `square` was implicitly declared with `var` somewhere",
+    ],
+    answer:
+      "Because the JavaScript interpreter HOISTS the ENTIRE function declaration (not just its name) to the TOP of the current scope — effectively as if the function were declared first",
+    answerIndex: 0,
+    explanation:
+      "Unlike `var` (which only hoists the name with an initial `undefined`), function declarations hoist their COMPLETE definition, letting them be safely called anywhere in their scope.",
+  },
+  {
+    id: "js-114",
+    question:
+      "Does function hoisting work for FUNCTION EXPRESSIONS the same way it does for function DECLARATIONS, e.g. `console.log(square(5)); const square = function (n) { return n * n; };`?",
+    options: [
+      "Yes, both behave identically",
+      "No — function hoisting ONLY works with function DECLARATIONS, NOT function expressions; the example with `const square = function...` throws `ReferenceError: Cannot access 'square' before initialization`",
+      "Function expressions are hoisted, but declarations are not",
+      "Neither declarations nor expressions are ever hoisted",
+    ],
+    answer:
+      "No — function hoisting ONLY works with function DECLARATIONS, NOT function expressions; the example with `const square = function...` throws `ReferenceError: Cannot access 'square' before initialization`",
+    answerIndex: 1,
+    explanation:
+      "Since `const square = function(n) {...}` is a `const` declaration with a function expression as its initializer, it follows `const`'s temporal-dead-zone rules, not full function-declaration hoisting.",
+  },
+  {
+    id: "js-115",
+    question:
+      "In `const foo = function bar() { ... };`, by what names can the function refer to and call ITSELF from within its own body?",
+    options: [
+      "ONLY as `foo`",
+      "Either as `bar` (its own expression name) OR as `foo` (the outer variable it's assigned to) — both work for self-reference/recursion",
+      "ONLY as `bar`",
+      "Neither name works; you must use `arguments.callee`",
+    ],
+    answer:
+      "Either as `bar` (its own expression name) OR as `foo` (the outer variable it's assigned to) — both work for self-reference/recursion",
+    answerIndex: 1,
+    explanation:
+      "The named function expression's internal name (`bar`) is scoped WITHIN the function itself for self-reference, while `foo` (the outer binding) is also available since it's in the enclosing scope.",
+  },
+  {
+    id: "js-116",
+    question:
+      "What TWO things does a recursive function share in common with a loop, per the analogy MDN draws?",
+    options: [
+      "Both execute the SAME CODE MULTIPLE TIMES, and both require a CONDITION (to avoid an infinite loop or infinite recursion)",
+      "Both always run exactly once",
+      "Both require declaring variables with `var`",
+      "Both are always faster than the other approach",
+    ],
+    answer:
+      "Both execute the SAME CODE MULTIPLE TIMES, and both require a CONDITION (to avoid an infinite loop or infinite recursion)",
+    answerIndex: 0,
+    explanation:
+      "This is the core analogy: recursion and iteration both repeat execution and both need a termination condition to avoid running forever.",
+  },
+  {
+    id: "js-117",
+    question:
+      "Why does MDN say recursion is EASIER than a simple loop for some algorithms, using the example of `walkTree(node)` traversing a tree structure like the DOM?",
+    options: [
+      "Because some algorithms 'CANNOT be simple ITERATIVE loops' — each recursive call in tree traversal can itself trigger MULTIPLE further recursive calls (one per child node), which a single simple loop can't express as naturally",
+      "Because recursion is always faster than loops in JavaScript",
+      "Because tree structures can't be represented as arrays",
+      "Because loops can't call functions at all",
+    ],
+    answer:
+      "Because some algorithms 'CANNOT be simple ITERATIVE loops' — each recursive call in tree traversal can itself trigger MULTIPLE further recursive calls (one per child node), which a single simple loop can't express as naturally",
+    answerIndex: 0,
+    explanation:
+      "Branching structures like trees fit naturally with recursion, where each node's traversal spawns further recursive calls for each child — a pattern that doesn't map cleanly onto a single linear loop.",
+  },
+  {
+    id: "js-118",
+    question:
+      "In `function foo(i) { if (i < 0) return; console.log(\\`begin: ${i}\\`); foo(i - 1); console.log(\\`end: ${i}\\`); } foo(3);`, what underlying mechanism does the interleaved 'begin'/'end' logging order (3,2,1,0 then 0,1,2,3) demonstrate?",
+    options: [
+      "That recursion itself uses a STACK (the function/call stack) — each recursive call's remaining code (the 'end' log) waits, stacked up, until the deeper recursive calls finish, then unwinds in reverse order",
+      "That recursion always executes out of order randomly",
+      "That `console.log` batches its output at the end of the program",
+      "That JavaScript doesn't actually support recursion natively",
+    ],
+    answer:
+      "That recursion itself uses a STACK (the function/call stack) — each recursive call's remaining code (the 'end' log) waits, stacked up, until the deeper recursive calls finish, then unwinds in reverse order",
+    answerIndex: 0,
+    explanation:
+      "This demonstrates the LIFO (last-in-first-out) nature of the call stack: the 'begin' logs happen going deeper into recursion, and the 'end' logs happen unwinding back out, in reverse call order.",
+  },
+  {
+    id: "js-119",
+    question:
+      "What are the TWO unique benefits of the IIFE (Immediately Invoked Function Expression) pattern, per MDN, beyond just running the function body once?",
+    options: [
+      "1) It creates an EXTRA SCOPE of variables, confining them to where they're useful; 2) it's now an EXPRESSION (not a sequence of statements), allowing complex computation logic when initializing variables",
+      "1) It runs asynchronously; 2) it automatically catches errors",
+      "1) It's faster than normal function calls; 2) it prevents all mutations",
+      "1) It hoists all its internal variables; 2) it disables strict mode",
+    ],
+    answer:
+      "1) It creates an EXTRA SCOPE of variables, confining them to where they're useful; 2) it's now an EXPRESSION (not a sequence of statements), allowing complex computation logic when initializing variables",
+    answerIndex: 0,
+    explanation:
+      "These are the two specific advantages MDN lists over 'just writing the function body' directly — variable containment, and the fact that the whole IIFE evaluates to a usable value.",
+  },
+  {
+    id: "js-120",
+    question:
+      "Can a function defined INSIDE another function access variables from its PARENT function's scope? Can the PARENT access variables defined INSIDE the inner function?",
+    options: [
+      "Yes to the first (inner can access outer/parent variables); NO to the second — the parent (and any outer scope) does NOT have access to variables/functions defined INSIDE the inner function, providing a kind of encapsulation",
+      "Both directions work freely, with no restriction",
+      "Neither direction works; functions are fully isolated from each other",
+      "Only the parent can access the inner function's variables, not vice versa",
+    ],
+    answer:
+      "Yes to the first (inner can access outer/parent variables); NO to the second — the parent (and any outer scope) does NOT have access to variables/functions defined INSIDE the inner function, providing a kind of encapsulation",
+    answerIndex: 0,
+    explanation:
+      "This one-directional visibility (inner-to-outer, but not outer-to-inner) is the basis for using nested functions/closures as a form of encapsulation.",
+  },
+  {
+    id: "js-121",
+    question: "What is a 'closure', per MDN's definition?",
+    options: [
+      "Any piece of source code (most commonly a function) that refers to some variables, and 'REMEMBERS' those variables even when the scope in which they were declared has EXITED",
+      "A synonym for a block statement",
+      "A special kind of loop that never terminates",
+      "A function that has no parameters",
+    ],
+    answer:
+      "Any piece of source code (most commonly a function) that refers to some variables, and 'REMEMBERS' those variables even when the scope in which they were declared has EXITED",
+    answerIndex: 0,
+    explanation:
+      "This captures the essence of closures: a function retains access to variables from its defining scope, even after that scope has technically finished executing.",
+  },
+  {
+    id: "js-122",
+    question:
+      "According to MDN, is it TRUE that ALL functions in JavaScript technically form closures?",
+    options: [
+      "No, only nested functions form closures",
+      "Yes — 'technically speaking, ALL functions in JavaScript form closures — some just don't capture anything', and closures don't even have to be functions at all",
+      "No, only functions explicitly marked as closures form them",
+      "Only arrow functions form closures, not regular functions",
+    ],
+    answer:
+      "Yes — 'technically speaking, ALL functions in JavaScript form closures — some just don't capture anything', and closures don't even have to be functions at all",
+    answerIndex: 1,
+    explanation:
+      "MDN clarifies that closures are pervasive in JavaScript's execution model, not a special opt-in feature — every function forms one, even if it doesn't reference any outer variables.",
+  },
+  {
+    id: "js-123",
+    question:
+      "What are the THREE 'key ingredients' MDN lists for a USEFUL closure?",
+    options: [
+      "1) A parent scope defining variables/functions with a clear (finite) LIFETIME; 2) an INNER scope defined within it that references the parent's variables/functions; 3) the inner scope SURVIVING beyond the parent scope's lifetime (e.g. saved to an outer variable or returned)",
+      "1) A `var` declaration; 2) a `for` loop; 3) a `return` statement",
+      "1) An object; 2) a class; 3) a constructor",
+      "1) Strict mode; 2) an IIFE; 3) a `try...catch` block",
+    ],
+    answer:
+      "1) A parent scope defining variables/functions with a clear (finite) LIFETIME; 2) an INNER scope defined within it that references the parent's variables/functions; 3) the inner scope SURVIVING beyond the parent scope's lifetime (e.g. saved to an outer variable or returned)",
+    answerIndex: 0,
+    explanation:
+      "These three conditions together are what make a closure practically meaningful — the parent scope must finish, an inner piece must reference its variables, and that inner piece must persist beyond the parent's execution.",
+  },
+  {
+    id: "js-124",
+    question:
+      'In `const pet = function (name) { const getName = function () { return name; }; return getName; }; const myPet = pet("Vivie"); console.log(myPet());`, why does `myPet()` still return `"Vivie"` even though `pet("Vivie")` has already finished running?',
+    options: [
+      "Because `getName` (returned from `pet` and stored in `myPet`) is a CLOSURE that captured the `name` variable from `pet`'s scope — it retains access to `name` even after `pet`'s execution has completed",
+      "Because `name` becomes a global variable automatically",
+      "Because `getName` re-declares its own copy of `name` internally",
+      "This code actually throws an error since `pet` has already returned",
+    ],
+    answer:
+      "Because `getName` (returned from `pet` and stored in `myPet`) is a CLOSURE that captured the `name` variable from `pet`'s scope — it retains access to `name` even after `pet`'s execution has completed",
+    answerIndex: 0,
+    explanation:
+      "This is the canonical closure example: the returned inner function keeps 'remembering' the outer function's variable, satisfying the three key ingredients (finite parent lifetime, inner reference, surviving via return).",
+  },
+  {
+    id: "js-125",
+    question:
+      "In the `createPet` example (returning an object with `setName`, `getName`, `getSex`, `setSex` methods that share access to `name`/`sex`), what does this demonstrate as a use of closures?",
+    options: [
+      "That closures can act as PRIVATE/ENCAPSULATED data stores — `name` and `sex` are only accessible/modifiable through the returned methods, with NO OTHER WAY to access the inner variables directly from outside",
+      "That closures can only ever return a single value, never multiple methods",
+      "That objects can't use closures, only standalone functions can",
+      "That `createPet` must always be called with `new`",
+    ],
+    answer:
+      "That closures can act as PRIVATE/ENCAPSULATED data stores — `name` and `sex` are only accessible/modifiable through the returned methods, with NO OTHER WAY to access the inner variables directly from outside",
+    answerIndex: 0,
+    explanation:
+      "This demonstrates a common practical closure pattern for emulating private state in JavaScript before native private class fields existed — the returned object's methods act as the only interface to the enclosed variables.",
+  },
+  {
+    id: "js-126",
+    question:
+      'In the `getCode` IIFE example (`const getCode = (function () { const apiCode = "..."; return function () { return apiCode; }; })();`), how is `apiCode` protected from being read/modified from outside?',
+    options: [
+      "It's marked `private` explicitly",
+      "Since `apiCode` only exists within the IIFE's scope, and only the RETURNED inner function (assigned to `getCode`) has access to it via closure — there's NO other way to read `apiCode`'s value except by calling `getCode()`",
+      "It's frozen with `Object.freeze()`",
+      "It's stored using a native private class field",
+    ],
+    answer:
+      "Since `apiCode` only exists within the IIFE's scope, and only the RETURNED inner function (assigned to `getCode`) has access to it via closure — there's NO other way to read `apiCode`'s value except by calling `getCode()`",
+    answerIndex: 1,
+    explanation:
+      "This combines the IIFE pattern with closures: the IIFE creates a private, isolated scope for `apiCode`, and only the closure captured in the returned function can access it.",
+  },
+  {
+    id: "js-127",
+    question:
+      "In the triple-nested example `function A(x) { function B(y) { function C(z) { console.log(x + y + z); } C(3); } B(2); } A(1);` — logging `6` — what does this demonstrate about 'scope chaining'?",
+    options: [
+      "That C can access BOTH its own parent B's variables AND (through B's own closure over A) A's variables too — closures RECURSIVELY contain the scope of the functions containing them",
+      "That C can only access its immediate parent B, never A",
+      "That A can access C's variables directly",
+      "That this pattern only works with exactly two levels of nesting, never three",
+    ],
+    answer:
+      "That C can access BOTH its own parent B's variables AND (through B's own closure over A) A's variables too — closures RECURSIVELY contain the scope of the functions containing them",
+    answerIndex: 0,
+    explanation:
+      "Since C's closure includes B, and B's closure includes A, C transitively 'chains' access to A's scope as well — this recursive containment is called scope chaining.",
+  },
+  {
+    id: "js-128",
+    question:
+      "In the same triple-nested example, can function `A` access anything defined inside `B` or `C`?",
+    options: [
+      "Yes, `A` can freely access all of `B`'s and `C`'s local variables",
+      "No — the REVERSE is NOT true: `A` cannot access `C` (or `B`), because `A` cannot access any argument/variable of `B`, of which `C` is itself effectively a variable — `C` remains private to only `B`",
+      "Only `A` can access `C`, but not `B`",
+      "`A`, `B`, and `C` all share exactly the same single scope",
+    ],
+    answer:
+      "No — the REVERSE is NOT true: `A` cannot access `C` (or `B`), because `A` cannot access any argument/variable of `B`, of which `C` is itself effectively a variable — `C` remains private to only `B`",
+    answerIndex: 1,
+    explanation:
+      "Scope access is strictly INWARD-to-OUTWARD (inner functions see outer variables), never the reverse — this asymmetry is fundamental to how closures provide encapsulation.",
+  },
+  {
+    id: "js-129",
+    question:
+      "Given `function outside() { const x = 5; function inside(x) { return x * 2; } return inside; } console.log(outside()(10));`, why does this log `20` rather than `10`?",
+    options: [
+      "Because there's a NAME CONFLICT between `inside`'s parameter `x` and `outside`'s variable `x` — MORE NESTED scopes take PRECEDENCE, so `inside`'s own parameter `x` (which is `10`) wins over `outside`'s `x` (which is `5`)",
+      "Because `outside`'s `x` always wins in a name conflict",
+      "Because this code actually causes a `SyntaxError` due to the duplicate name",
+      "Because `return x * 2` refers to the global scope's `x`",
+    ],
+    answer:
+      "Because there's a NAME CONFLICT between `inside`'s parameter `x` and `outside`'s variable `x` — MORE NESTED scopes take PRECEDENCE, so `inside`'s own parameter `x` (which is `10`) wins over `outside`'s `x` (which is `5`)",
+    answerIndex: 0,
+    explanation:
+      "The scope chain resolves name conflicts by preferring the INNERMOST matching declaration — here `inside`'s own parameter `x` shadows `outside`'s `const x = 5;`.",
+  },
+  {
+    id: "js-130",
+    question:
+      "What is the `arguments` object within a function, and how do you access an individual argument by position?",
+    options: [
+      "An ARRAY-LIKE object maintaining all arguments passed to the function; individual arguments are accessed via `arguments[i]`, where `i` is the ordinal index STARTING AT 0",
+      "A true `Array` instance with full array method support",
+      "A global object shared across all function calls",
+      "Only available inside arrow functions",
+    ],
+    answer:
+      "An ARRAY-LIKE object maintaining all arguments passed to the function; individual arguments are accessed via `arguments[i]`, where `i` is the ordinal index STARTING AT 0",
+    answerIndex: 0,
+    explanation:
+      "`arguments[0]` is the first passed argument, `arguments[1]` the second, and so on, with `arguments.length` giving the total count.",
+  },
+  {
+    id: "js-131",
+    question:
+      "What is the practical benefit of using `arguments` in a function like `myConcat`, which only formally declares ONE parameter (`separator`)?",
+    options: [
+      "It lets you call the function with MORE arguments than formally declared, useful when you don't know in ADVANCE how many arguments will be passed — `arguments.length` and indexed access let you process them all",
+      "It restricts the function to accepting exactly the declared number of parameters",
+      "It automatically converts all extra arguments to strings",
+      "It only works if the function has zero declared parameters",
+    ],
+    answer:
+      "It lets you call the function with MORE arguments than formally declared, useful when you don't know in ADVANCE how many arguments will be passed — `arguments.length` and indexed access let you process them all",
+    answerIndex: 0,
+    explanation:
+      "`myConcat(separator)` can still be called with any number of additional string arguments, all accessible through the `arguments` object beyond the formally named `separator` parameter.",
+  },
+  {
+    id: "js-132",
+    question:
+      "In what specific ways is the `arguments` object 'array-like' but NOT an actual `Array`?",
+    options: [
+      "It has a NUMBERED INDEX and a `length` PROPERTY (like an array), but it does NOT possess ALL of the array-manipulation methods (like `.map()`, `.filter()`, etc.)",
+      "It has array methods but no `length` property",
+      "It's completely identical to a real `Array` with no differences",
+      "It has no indexing capability at all, only a `length` property",
+    ],
+    answer:
+      "It has a NUMBERED INDEX and a `length` PROPERTY (like an array), but it does NOT possess ALL of the array-manipulation methods (like `.map()`, `.filter()`, etc.)",
+    answerIndex: 0,
+    explanation:
+      "This is the key caveat MDN gives: `arguments` mimics some array characteristics (indexing, `.length`) but lacks the full `Array.prototype` method set, unless explicitly converted to a real array.",
+  },
+  {
+    id: "js-133",
+    question:
+      "What do parameters default to if NO value is provided for them and NO default is specified, e.g. calling `multiply(5)` for `function multiply(a, b) {...}`?",
+    options: [
+      "`0`",
+      "`undefined`",
+      "`null`",
+      "It throws a `TypeError` for missing arguments",
+    ],
+    answer: "`undefined`",
+    answerIndex: 1,
+    explanation:
+      "JavaScript doesn't enforce argument counts — unpassed parameters simply default to `undefined` unless a default parameter value is specified.",
+  },
+  {
+    id: "js-134",
+    question:
+      'How does the DEFAULT PARAMETER syntax `function multiply(a, b = 1) { return a * b; }` improve on the older manual pattern `b = typeof b !== "undefined" ? b : 1;`?',
+    options: [
+      "It eliminates the need for a MANUAL CHECK in the function BODY — the default value is specified directly in the function's PARAMETER LIST (the 'head')",
+      "It changes the function's return type",
+      "It makes the parameter required instead of optional",
+      "It only works with numeric default values",
+    ],
+    answer:
+      "It eliminates the need for a MANUAL CHECK in the function BODY — the default value is specified directly in the function's PARAMETER LIST (the 'head')",
+    answerIndex: 0,
+    explanation:
+      "Default parameters replace verbose manual `undefined`-checking logic with concise, declarative syntax right in the parameter list.",
+  },
+  {
+    id: "js-135",
+    question:
+      "What does the REST PARAMETER syntax do, e.g. `function multiply(multiplier, ...theArgs) {...}`?",
+    options: [
+      "It represents an INDEFINITE NUMBER of arguments as a real ARRAY (`theArgs`), collecting all arguments FROM that position ONWARD",
+      "It limits the function to accepting exactly one argument",
+      "It converts all arguments into a single concatenated string",
+      "It only works as the FIRST parameter, never after other named parameters",
+    ],
+    answer:
+      "It represents an INDEFINITE NUMBER of arguments as a real ARRAY (`theArgs`), collecting all arguments FROM that position ONWARD",
+    answerIndex: 0,
+    explanation:
+      "Unlike the `arguments` object, rest parameters produce a genuine `Array` with full array method support, collecting any remaining arguments after the named parameters.",
+  },
+  {
+    id: "js-136",
+    question:
+      "What FOUR things does an arrow function NOT have its own binding for, compared to regular `function` expressions?",
+    options: [
+      "`this`, `arguments`, `super`, and `new.target`",
+      "`return`, `typeof`, `instanceof`, and `void`",
+      "`var`, `let`, `const`, and `function`",
+      "Parameters, a body, a name, and a return type",
+    ],
+    answer: "`this`, `arguments`, `super`, and `new.target`",
+    answerIndex: 0,
+    explanation:
+      "Arrow functions are explicitly described as NOT having their own `this`, `arguments`, `super`, or `new.target` — they inherit these from the enclosing lexical context.",
+  },
+  {
+    id: "js-137",
+    question:
+      "Are arrow functions ever NAMED, e.g. as `function foo() {}` can be?",
+    options: [
+      "Yes, arrow functions can be given explicit names just like function declarations",
+      "No — arrow functions are ALWAYS ANONYMOUS (though they can still be assigned to a named variable, which gives them an inferred name for debugging)",
+      "Only arrow functions with a block body can be named",
+      "Arrow functions are named automatically based on their first parameter",
+    ],
+    answer:
+      "No — arrow functions are ALWAYS ANONYMOUS (though they can still be assigned to a named variable, which gives them an inferred name for debugging)",
+    answerIndex: 1,
+    explanation:
+      "MDN explicitly states 'Arrow functions are always anonymous' — there's no arrow-function equivalent of `function bar() {}`'s named-declaration syntax.",
+  },
+  {
+    id: "js-138",
+    question:
+      "What are the TWO factors MDN says influenced the introduction of arrow functions?",
+    options: [
+      "SHORTER functions (more concise syntax), and NON-BINDING of `this` (inheriting `this` from the enclosing context instead of defining a new one)",
+      "Faster execution speed and smaller bundle size",
+      "Better error messages and improved debugging",
+      "Support for async/await and generators",
+    ],
+    answer:
+      "SHORTER functions (more concise syntax), and NON-BINDING of `this` (inheriting `this` from the enclosing context instead of defining a new one)",
+    answerIndex: 0,
+    explanation:
+      "These are the two explicitly named motivations: conciseness (`a.map((s) => s.length)` vs. a full `function` expression) and predictable lexical `this` behavior.",
+  },
+  {
+    id: "js-139",
+    question:
+      "In the `Person` constructor example using a REGULAR function inside `setInterval(function growUp() { this.age++; }, 1000);`, why does this NOT correctly increment the person's age (in non-strict mode)?",
+    options: [
+      "Because the `growUp` callback function DEFINES ITS OWN `this`, which — when called this way (as a plain callback, not as a method on the `Person` instance) — refers to the GLOBAL OBJECT, not the `Person` instance created by `new Person()`",
+      "Because `setInterval` doesn't support callbacks with `this`",
+      "Because `this.age` is undefined inside any function",
+      "Because `growUp` needs to be an arrow function to have `this` defined at all",
+    ],
+    answer:
+      "Because the `growUp` callback function DEFINES ITS OWN `this`, which — when called this way (as a plain callback, not as a method on the `Person` instance) — refers to the GLOBAL OBJECT, not the `Person` instance created by `new Person()`",
+    answerIndex: 0,
+    explanation:
+      "This is the classic 'lost `this`' problem with regular functions used as callbacks: each new function call determines its own `this` based on HOW it's invoked, which for a bare callback passed to `setInterval` ends up being the global object (in non-strict mode).",
+  },
+  {
+    id: "js-140",
+    question:
+      "What was the ES3/ES5-era workaround for the `this`-binding problem, using a variable like `self` or `that`?",
+    options: [
+      "Assigning `this` (from the OUTER, correctly-bound scope) to a variable like `const self = this;`, and then having the inner callback function reference `self` instead of `this` — since `self` is just a normal captured variable via closure, it retains the correct value",
+      "Using `Object.freeze(this)` before the callback",
+      "Declaring the callback with `const` instead of `function`",
+      "There was no workaround before arrow functions existed",
+    ],
+    answer:
+      "Assigning `this` (from the OUTER, correctly-bound scope) to a variable like `const self = this;`, and then having the inner callback function reference `self` instead of `this` — since `self` is just a normal captured variable via closure, it retains the correct value",
+    answerIndex: 0,
+    explanation:
+      "By capturing the outer, correct `this` in a regular closure-captured variable, the inner function could reliably reference the intended object without depending on how the inner function itself was invoked.",
+  },
+  {
+    id: "js-141",
+    question:
+      "How do ARROW FUNCTIONS solve the `this`-binding problem WITHOUT needing a `self`/`that` workaround, per the fixed `Person` example using `setInterval(() => { this.age++; }, 1000);`?",
+    options: [
+      "Because an arrow function does NOT have its own `this` — the `this` VALUE of the ENCLOSING execution context is used instead, so `this` inside the arrow function automatically refers to the same `this` as the surrounding `Person()` constructor call",
+      "Because arrow functions automatically bind to the global object, which happens to work here",
+      "Because arrow functions can't be used as callbacks at all, avoiding the problem entirely",
+      "Because arrow functions always have `this` set to `undefined`, which is coerced correctly",
+    ],
+    answer:
+      "Because an arrow function does NOT have its own `this` — the `this` VALUE of the ENCLOSING execution context is used instead, so `this` inside the arrow function automatically refers to the same `this` as the surrounding `Person()` constructor call",
+    answerIndex: 0,
+    explanation:
+      "This is the core benefit of arrow functions for this use case: since they don't redefine `this`, the value naturally and correctly reflects the LEXICAL (surrounding) scope's `this`, matching the `Person` instance as intended.",
+  },
+  {
+    id: "js-142",
+    question:
+      "What are the two types of expressions MDN describes, based on `x = 7` versus `3 + 4`?",
+    options: [
+      "Expressions with SIDE EFFECTS (like assignment, `x = 7`) and expressions that PURELY EVALUATE (like `3 + 4`, producing a value with no side effect)",
+      "Synchronous expressions and asynchronous expressions",
+      "Numeric expressions and string expressions",
+      "Declared expressions and undeclared expressions",
+    ],
+    answer:
+      "Expressions with SIDE EFFECTS (like assignment, `x = 7`) and expressions that PURELY EVALUATE (like `3 + 4`, producing a value with no side effect)",
+    answerIndex: 0,
+    explanation:
+      "Both kinds resolve to a value, but only the first kind (like assignment) also produces an observable side effect beyond just the resulting value.",
+  },
+  {
+    id: "js-143",
+    question:
+      "Why does MDN say that writing a bare expression like `3 + 4;` (not part of a bigger construct like `const z = 3 + 4;`) is 'usually a programmer mistake'?",
+    options: [
+      "Because it causes a `SyntaxError`",
+      "Because its RESULT will be IMMEDIATELY DISCARDED — since the evaluation produces no side effects and nothing captures the value, the statement accomplishes nothing useful",
+      "Because addition can never be used as a standalone statement in JavaScript",
+      "Because it always evaluates to `NaN` when unused",
+    ],
+    answer:
+      "Because its RESULT will be IMMEDIATELY DISCARDED — since the evaluation produces no side effects and nothing captures the value, the statement accomplishes nothing useful",
+    answerIndex: 1,
+    explanation:
+      "A pure evaluation expression with no side effects and no captured result is functionally a no-op, hence the likely-mistake framing.",
+  },
+  {
+    id: "js-144",
+    question:
+      "Given `const x = 1 + 2 * 3;` and `const y = 2 * 3 + 1;`, why do BOTH result in `7`, despite the different operand orderings?",
+    options: [
+      "Because `*` has PRECEDENCE over `+`, so the `*`-joined sub-expression is ALWAYS evaluated first, regardless of its position in the overall expression",
+      "Because JavaScript always evaluates expressions strictly left-to-right ignoring operator type",
+      "Because `+` and `*` have identical precedence and are evaluated in declaration order",
+      "This is a coincidence specific to these particular numbers",
+    ],
+    answer:
+      "Because `*` has PRECEDENCE over `+`, so the `*`-joined sub-expression is ALWAYS evaluated first, regardless of its position in the overall expression",
+    answerIndex: 0,
+    explanation:
+      "Operator precedence determines evaluation order independent of the operators' left-to-right textual position — multiplication binds tighter than addition in both expressions.",
+  },
+  {
+    id: "js-145",
+    question:
+      "How can you OVERRIDE the default operator precedence in an expression?",
+    options: [
+      "By using PARENTHESES, which create a 'grouped expression' — a basic expression that gets evaluated as a unit before being combined with the rest",
+      "By adding extra whitespace around the operators",
+      "By reordering the operands alphabetically",
+      "Precedence can never be overridden in JavaScript",
+    ],
+    answer:
+      "By using PARENTHESES, which create a 'grouped expression' — a basic expression that gets evaluated as a unit before being combined with the rest",
+    answerIndex: 0,
+    explanation:
+      "Parentheses force a sub-expression to be evaluated first, regardless of what its precedence would otherwise dictate.",
+  },
+  {
+    id: "js-146",
+    question:
+      "What distinguishes a BINARY operator from a UNARY operator, and are all of JavaScript's binary operators 'infix'?",
+    options: [
+      "A binary operator requires TWO operands (one before, one after); a unary operator requires ONE operand (before or after) — and YES, ALL binary operators in JavaScript are infix (placed BETWEEN the two operands)",
+      "A binary operator requires one operand; a unary operator requires two",
+      "Binary operators are always prefix, and unary operators are always infix",
+      "There's no meaningful distinction between binary and unary operators in JavaScript",
+    ],
+    answer:
+      "A binary operator requires TWO operands (one before, one after); a unary operator requires ONE operand (before or after) — and YES, ALL binary operators in JavaScript are infix (placed BETWEEN the two operands)",
+    answerIndex: 0,
+    explanation:
+      "This is explicitly stated: 'All binary operators in JavaScript are infix,' meaning e.g. `3 + 4` places `+` between its two operands.",
+  },
+  {
+    id: "js-147",
+    question:
+      "What are the ONLY postfix unary operators in JavaScript, per this page?",
+    options: [
+      "`++` and `--` (as in `x++` or `x--`) — all OTHER unary operators (like `!`, `typeof`) are PREFIX",
+      "`!` and `typeof`",
+      "`void` and `delete`",
+      "There are no postfix operators in JavaScript",
+    ],
+    answer:
+      "`++` and `--` (as in `x++` or `x--`) — all OTHER unary operators (like `!`, `typeof`) are PREFIX",
+    answerIndex: 0,
+    explanation:
+      "Increment/decrement are unique in supporting both prefix (`++x`) and postfix (`x++`) forms, while every other unary operator in JS is prefix-only.",
+  },
+  {
+    id: "js-148",
+    question:
+      "Given `const obj = {}; obj.x = 3;`, why does this successfully assign a property, but `const val = 0; val.x = 3;` does NOT (silently)?",
+    options: [
+      "If an expression evaluates to an OBJECT, assignments to its properties WORK; if it does NOT evaluate to an object (like the primitive `0`), assignments to its properties simply DO NOT ASSIGN (and would THROW in strict mode)",
+      "Because `const` variables can never have properties assigned to them",
+      "Because `val` was never initialized",
+      "Because numbers can only have numeric property names",
+    ],
+    answer:
+      "If an expression evaluates to an OBJECT, assignments to its properties WORK; if it does NOT evaluate to an object (like the primitive `0`), assignments to its properties simply DO NOT ASSIGN (and would THROW in strict mode)",
+    answerIndex: 0,
+    explanation:
+      "Primitives can't hold their own properties, so `val.x = 3;` silently fails in non-strict mode (and `val.x` remains `undefined`), while in strict mode this actually throws.",
+  },
+  {
+    id: "js-149",
+    question:
+      'What does the DESTRUCTURING syntax let you do, e.g. `const [one, two, three] = foo;` for `foo = ["one", "two", "three"]`?',
+    options: [
+      "Extract MULTIPLE values from an array or object into DISTINCT variables using a SINGLE statement, using syntax that mirrors array/object literal construction",
+      "Merge two arrays into one",
+      "Convert an array into an object",
+      "Delete elements from an array",
+    ],
+    answer:
+      "Extract MULTIPLE values from an array or object into DISTINCT variables using a SINGLE statement, using syntax that mirrors array/object literal construction",
+    answerIndex: 0,
+    explanation:
+      "This replaces the need for multiple individual `foo[0]`, `foo[1]`, `foo[2]` extraction statements with one destructuring assignment.",
+  },
+  {
+    id: "js-150",
+    question:
+      "Do assignment expressions like `x = f()` themselves EVALUATE to a result value, even though that value is often unused?",
+    options: [
+      "No, assignment expressions never produce a usable value",
+      "Yes — like other expressions, assignment expressions DO evaluate into a result value (typically the assigned value), which CAN then be used by another expression, even though it's usually discarded",
+      "Only compound assignment operators (like `+=`) produce a result value",
+      "Only when the assignment happens inside a `console.log()` call",
+    ],
+    answer:
+      "Yes — like other expressions, assignment expressions DO evaluate into a result value (typically the assigned value), which CAN then be used by another expression, even though it's usually discarded",
+    answerIndex: 1,
+    explanation:
+      "This is why patterns like `const y = (x = f());` work — the inner assignment `x = f()` evaluates to a value that the outer `const y = ...` can capture.",
+  },
+  {
+    id: "js-151",
+    question:
+      "For assignment chaining like `x = f()`, what does the expression EVALUATE TO — matching the 'Meaning' column of the compound-assignment table?",
+    options: [
+      "It evaluates to whatever `f()`'s result is (i.e., the value that was just assigned)",
+      "It always evaluates to `undefined`",
+      "It evaluates to the PREVIOUS value of `x`, before the assignment",
+      "It evaluates to a boolean indicating success",
+    ],
+    answer:
+      "It evaluates to whatever `f()`'s result is (i.e., the value that was just assigned)",
+    answerIndex: 0,
+    explanation:
+      "For `x = f()`, the resulting value of the whole expression matches the assigned value; similarly, `x += f()` evaluates to `x + f()`, `x **= f()` evaluates to `x ** f()`, and so on.",
+  },
+  {
+    id: "js-152",
+    question:
+      "For LOGICAL assignment operators (`x &&= f()`, `x ||= f()`, `x ??= f()`), what does the expression evaluate to?",
+    options: [
+      "The return value is that of the LOGICAL OPERATION WITHOUT the assignment — i.e., `x && f()`, `x || f()`, and `x ?? f()`, respectively",
+      "Always `true` or `false`",
+      "Always the value of `x` before the operation",
+      "Always `undefined`, since these are special-cased differently from other compound operators",
+    ],
+    answer:
+      "The return value is that of the LOGICAL OPERATION WITHOUT the assignment — i.e., `x && f()`, `x || f()`, and `x ?? f()`, respectively",
+    answerIndex: 0,
+    explanation:
+      "This distinguishes logical assignment operators from ordinary compound assignments: their result mirrors the underlying logical operation's short-circuit result, not necessarily the new value of `x`.",
+  },
+  {
+    id: "js-153",
+    question:
+      "When chaining assignment expressions WITHOUT parentheses (e.g. `y = x = f()`), are they GROUPED right-to-left or left-to-right, and are they EVALUATED right-to-left or left-to-right?",
+    options: [
+      "They are GROUPED right-to-left (right-associative), but they are EVALUATED left to right",
+      "They are both grouped and evaluated right-to-left",
+      "They are both grouped and evaluated left-to-right",
+      "They are grouped left-to-right, but evaluated right-to-left",
+    ],
+    answer:
+      "They are GROUPED right-to-left (right-associative), but they are EVALUATED left to right",
+    answerIndex: 0,
+    explanation:
+      "This distinction between grouping (associativity) and actual evaluation order is important — `y = x = f()` groups as `y = (x = f())`, but the LEFT-hand references (`y`, then `x`) are resolved before the function call executes.",
+  },
+  {
+    id: "js-154",
+    question:
+      "For all assignment operators OTHER than plain `=` (e.g. `+=`, `**=`), are the resulting values based on the operands' values BEFORE or AFTER the operation?",
+    options: [
+      "BEFORE the operation — the resulting values are always based on the OPERANDS' VALUES BEFORE the operation is applied",
+      "AFTER the operation",
+      "It varies randomly depending on the specific operator",
+      "This doesn't apply to compound assignment operators at all",
+    ],
+    answer:
+      "BEFORE the operation — the resulting values are always based on the OPERANDS' VALUES BEFORE the operation is applied",
+    answerIndex: 0,
+    explanation:
+      "This is an explicit rule MDN states, important for understanding exactly how compound assignments compute their result relative to the pre-operation state.",
+  },
+  {
+    id: "js-155",
+    question:
+      "In `y = x = f();` (assuming `f()` logs 'F!' and returns `2`), what is the exact final state, per MDN's step-by-step evaluation?",
+    options: [
+      "`x` and `y` are BOTH assigned `2`, and the console has printed 'F!' (only ONCE, since `f()` is only called once)",
+      "`x` is `2` but `y` remains `undefined`",
+      "`f()` is called twice, once for each variable",
+      "This causes an infinite loop",
+    ],
+    answer:
+      "`x` and `y` are BOTH assigned `2`, and the console has printed 'F!' (only ONCE, since `f()` is only called once)",
+    answerIndex: 0,
+    explanation:
+      "Since `y = x = f()` is right-associative (`y = (x = f())`), `f()` is called exactly once, its result (`2`) is assigned to `x`, and that same result then propagates to `y`.",
+  },
+  {
+    id: "js-156",
+    question:
+      "In `y = [f(), x = g()];` (where `f()` logs 'F!' returns `2`, and `g()` logs 'G!' returns `3`), what is `y`'s final value, and in what order do the console logs appear?",
+    options: [
+      "`y` becomes `[2, 3]`, and the console logs 'F!' THEN 'G!' — matching the strict left-to-right evaluation order of the array literal's elements",
+      "`y` becomes `[3, 2]`, with 'G!' logged first",
+      "`y` becomes `2`, discarding the second element entirely",
+      "This throws an error since assignments can't appear inside array literals",
+    ],
+    answer:
+      "`y` becomes `[2, 3]`, and the console logs 'F!' THEN 'G!' — matching the strict left-to-right evaluation order of the array literal's elements",
+    answerIndex: 0,
+    explanation:
+      "Array literal elements are evaluated strictly left to right, so `f()` (and its log) happens before `x = g()` (and its log), producing `[2, 3]` and 'F!' then 'G!' in that order.",
+  },
+  {
+    id: "js-157",
+    question:
+      "Why does `const z = y = x = f();` only actually DECLARE the variable `z`, leaving `y` and `x` as either errors (strict mode) or accidental globals (sloppy mode)?",
+    options: [
+      "Because ONLY the OUTERMOST/LEFTMOST variable in a `const`/`let`/`var` STATEMENT actually gets DECLARED by that statement — `y` and `x` inside the assignment chain are just plain assignment expressions, not new declarations",
+      "Because `const` doesn't support any form of chaining whatsoever, causing a `SyntaxError`",
+      "Because `y` and `x` are reserved keywords",
+      "Because this pattern is fully valid and declares all three variables identically",
+    ],
+    answer:
+      "Because ONLY the OUTERMOST/LEFTMOST variable in a `const`/`let`/`var` STATEMENT actually gets DECLARED by that statement — `y` and `x` inside the assignment chain are just plain assignment expressions, not new declarations",
+    answerIndex: 0,
+    explanation:
+      "This is exactly why MDN discourages assignment chaining: it's easy to mistakenly believe `x`, `y`, and `z` are all being freshly declared, when only `z` actually is.",
+  },
+  {
+    id: "js-158",
+    question:
+      "What is the KEY difference between `==` (loose equality) and `===` (strict equality)?",
+    options: [
+      "`==` attempts to CONVERT operands to a compatible type before comparing (type coercion); `===` does NOT attempt any type conversion — it requires both operands to be of the SAME TYPE to be considered equal",
+      "`==` only works with numbers; `===` works with any type",
+      "They are functionally identical, just different syntax preferences",
+      "`===` performs type coercion, while `==` does not",
+    ],
+    answer:
+      "`==` attempts to CONVERT operands to a compatible type before comparing (type coercion); `===` does NOT attempt any type conversion — it requires both operands to be of the SAME TYPE to be considered equal",
+    answerIndex: 0,
+    explanation:
+      'This is the fundamental distinction: `"3" == 3` is `true` (coercion), but `"3" === 3` is `false` (different types, no coercion).',
+  },
+  {
+    id: "js-159",
+    question:
+      "How are STRINGS compared with relational operators like `<` or `>` in JavaScript?",
+    options: [
+      "Based on standard LEXICOGRAPHICAL ORDERING, using UNICODE values",
+      "Based on string length only",
+      "Strings can never be compared with `<`/`>`; only `==`/`===` work on strings",
+      "Alphabetically, ignoring case entirely",
+    ],
+    answer: "Based on standard LEXICOGRAPHICAL ORDERING, using UNICODE values",
+    answerIndex: 0,
+    explanation:
+      "String comparisons follow dictionary-style (lexicographical) ordering derived from each character's Unicode code point value.",
+  },
+  {
+    id: "js-160",
+    question:
+      "For the standard arithmetic operators (`+`, `-`, `*`, `/`), what does division by zero produce, e.g. `1 / 0`?",
+    options: [
+      "It throws a `RangeError`",
+      "`Infinity` — the operators work as in most languages with floating point numbers, and division by zero specifically produces `Infinity`",
+      "`NaN`",
+      "`0`",
+    ],
+    answer:
+      "`Infinity` — the operators work as in most languages with floating point numbers, and division by zero specifically produces `Infinity`",
+    answerIndex: 1,
+    explanation:
+      "Unlike languages that throw a runtime error for division by zero, JavaScript's floating-point arithmetic yields `Infinity` (or `-Infinity`, or `NaN` for `0/0`).",
+  },
+  {
+    id: "js-161",
+    question:
+      "For increment (`++`), what is the difference in RETURN VALUE between the prefix form (`++x`) and the postfix form (`x++`), given `x` is `3`?",
+    options: [
+      "`++x` sets `x` to `4` and RETURNS `4` (the value AFTER incrementing); `x++` RETURNS `3` (the value BEFORE incrementing) and only THEN sets `x` to `4`",
+      "Both forms return the same value, `4`",
+      "Both forms return the same value, `3`",
+      "`++x` returns `3`, and `x++` returns `4`",
+    ],
+    answer:
+      "`++x` sets `x` to `4` and RETURNS `4` (the value AFTER incrementing); `x++` RETURNS `3` (the value BEFORE incrementing) and only THEN sets `x` to `4`",
+    answerIndex: 0,
+    explanation:
+      "This is the classic prefix-vs-postfix distinction: prefix returns the NEW value, postfix returns the OLD value (while still performing the increment as a side effect).",
+  },
+  {
+    id: "js-162",
+    question:
+      "What does bitwise operators treat their operands AS, rather than as decimal/hexadecimal/octal numbers?",
+    options: [
+      "A set of 32 BITS (zeros and ones)",
+      "A set of 64 bits",
+      "An array of characters",
+      "A floating-point representation directly",
+    ],
+    answer: "A set of 32 BITS (zeros and ones)",
+    answerIndex: 0,
+    explanation:
+      "Bitwise operators convert their operands to 32-bit integer binary representations, perform the operation bit-by-bit, and return a standard JavaScript numerical value.",
+  },
+  {
+    id: "js-163",
+    question:
+      "What happens to numbers with MORE than 32 bits when used with bitwise operators?",
+    options: [
+      "They cause a `RangeError`",
+      "Their MOST SIGNIFICANT (leading) BITS are DISCARDED, effectively truncating the number down to 32 bits before the operation is performed",
+      "They're automatically converted to BigInt",
+      "The operation is skipped entirely and returns the original value unchanged",
+    ],
+    answer:
+      "Their MOST SIGNIFICANT (leading) BITS are DISCARDED, effectively truncating the number down to 32 bits before the operation is performed",
+    answerIndex: 1,
+    explanation:
+      "This is shown explicitly in the example converting a >32-bit binary representation down to exactly 32 bits by dropping the excess leading bits.",
+  },
+  {
+    id: "js-164",
+    question:
+      "What does the Bitwise NOT operator (`~`) do, and what is the relationship between `~x` and `-x - 1`?",
+    options: [
+      "It INVERTS all the bits of its operand; `~x` evaluates to the SAME VALUE as `-x - 1` (due to two's-complement representation)",
+      "It converts the number to its absolute value",
+      "It has no defined behavior on numbers, only on booleans",
+      "`~x` is always equal to `x - 1`",
+    ],
+    answer:
+      "It INVERTS all the bits of its operand; `~x` evaluates to the SAME VALUE as `-x - 1` (due to two's-complement representation)",
+    answerIndex: 0,
+    explanation:
+      "This is explicitly stated as a mathematical identity resulting from how two's-complement negative number representation works — e.g. `~15` is `-16`.",
+  },
+  {
+    id: "js-165",
+    question:
+      "What is the difference between the SIGN-PROPAGATING right shift (`>>`) and the ZERO-FILL right shift (`>>>`)?",
+    options: [
+      "`>>` shifts in COPIES OF THE LEFTMOST (sign) BIT from the left, preserving the sign of negative numbers; `>>>` always shifts in ZERO bits from the left, regardless of sign — so for NEGATIVE numbers, the two produce DIFFERENT results",
+      "They are functionally identical in every case",
+      "`>>>` preserves sign, while `>>` does not",
+      "`>>` only works on positive numbers; `>>>` only works on negative numbers",
+    ],
+    answer:
+      "`>>` shifts in COPIES OF THE LEFTMOST (sign) BIT from the left, preserving the sign of negative numbers; `>>>` always shifts in ZERO bits from the left, regardless of sign — so for NEGATIVE numbers, the two produce DIFFERENT results",
+    answerIndex: 0,
+    explanation:
+      "The example given shows `-9 >> 2` yields `-3` (sign preserved), while `>>>` would treat the same bit pattern as unsigned, producing a large positive number instead — for NON-negative numbers, both operators yield the same result.",
+  },
+  {
+    id: "js-166",
+    question:
+      "What determines whether the bitwise shift operators return a `Number` or a `BigInt`?",
+    options: [
+      "It depends on the type of the RIGHT operand only",
+      "SPECIFICALLY, if the type of the LEFT operand is `BigInt`, they return `BigInt`; OTHERWISE, they return `Number`",
+      "They always return `Number`, regardless of operand types",
+      "They always return `BigInt`, regardless of operand types",
+    ],
+    answer:
+      "SPECIFICALLY, if the type of the LEFT operand is `BigInt`, they return `BigInt`; OTHERWISE, they return `Number`",
+    answerIndex: 1,
+    explanation:
+      "This is explicitly called out: the LEFT operand's type (`BigInt` vs. regular number) determines the shift operator's result type.",
+  },
+  {
+    id: "js-167",
+    question:
+      "Why does MDN say `&&`, `||`, and `??` are more accurately called 'value selection operators' rather than strictly 'logical' operators?",
+    options: [
+      "Because they actually RETURN THE VALUE of ONE OF THE SPECIFIED OPERANDS (not necessarily converted to a boolean), so when used with non-Boolean values, they may return a NON-BOOLEAN value",
+      "Because they can only be used with numbers, not booleans",
+      "Because they always return `true` or `false` regardless of operand types",
+      "Because they're deprecated in favor of `Boolean()` conversion",
+    ],
+    answer:
+      "Because they actually RETURN THE VALUE of ONE OF THE SPECIFIED OPERANDS (not necessarily converted to a boolean), so when used with non-Boolean values, they may return a NON-BOOLEAN value",
+    answerIndex: 0,
+    explanation:
+      'E.g. `"Cat" && "Dog"` returns the STRING `"Dog"`, not a boolean — these operators select and return one of their actual operand values, not a coerced boolean.',
+  },
+  {
+    id: "js-168",
+    question:
+      "What does the Logical AND (`&&`) operator return, per `expr1 && expr2`?",
+    options: [
+      "Returns `expr1` IF it can be converted to `false`; OTHERWISE returns `expr2`",
+      "Always returns a strict boolean `true` or `false`",
+      "Always returns `expr2` regardless of `expr1`'s value",
+      "Returns `expr1` if it's truthy, `expr2` if it's falsy — the OPPOSITE of the actual rule",
+    ],
+    answer:
+      "Returns `expr1` IF it can be converted to `false`; OTHERWISE returns `expr2`",
+    answerIndex: 0,
+    explanation:
+      "This is the precise mechanic behind `&&`'s value-selection behavior — if `expr1` is falsy, IT is returned (short-circuiting); otherwise `expr2` is evaluated and returned.",
+  },
+  {
+    id: "js-169",
+    question:
+      "What does the Nullish Coalescing operator (`??`) return, per `expr1 ?? expr2`, and how does its condition differ from `||`?",
+    options: [
+      'Returns `expr1` if it is NEITHER `null` NOR `undefined`; otherwise returns `expr2` — this differs from `||`, which triggers on ANY falsy value (like `0` or `""`), not just `null`/`undefined`',
+      "It behaves identically to `||` in every case",
+      "It only checks for `undefined`, never `null`",
+      "It always returns `expr2`, ignoring `expr1` entirely",
+    ],
+    answer:
+      'Returns `expr1` if it is NEITHER `null` NOR `undefined`; otherwise returns `expr2` — this differs from `||`, which triggers on ANY falsy value (like `0` or `""`), not just `null`/`undefined`',
+    answerIndex: 0,
+    explanation:
+      'This is why `??` is recommended over `||` for setting defaults when legitimate falsy values (like `0` or `""`) should NOT trigger the fallback — e.g. `0 ?? 4` gives `0`, but `0 || 4` would give `4`.',
+  },
+  {
+    id: "js-170",
+    question:
+      "What are the THREE short-circuit evaluation rules for logical expressions, per MDN?",
+    options: [
+      "`falsy && anything` short-circuits to the falsy value; `truthy || anything` short-circuits to the truthy value; `nonNullish ?? anything` short-circuits to the non-nullish value",
+      "All logical operators always evaluate both operands regardless of value",
+      "`truthy && anything` short-circuits to the truthy value; `falsy || anything` short-circuits to the falsy value",
+      "Short-circuit evaluation only applies to `&&`, not `||` or `??`",
+    ],
+    answer:
+      "`falsy && anything` short-circuits to the falsy value; `truthy || anything` short-circuits to the truthy value; `nonNullish ?? anything` short-circuits to the non-nullish value",
+    answerIndex: 0,
+    explanation:
+      "These rules guarantee the correctness of skipping the second operand's evaluation — and importantly, the SKIPPED operand's side effects (if any) do NOT take effect.",
+  },
+  {
+    id: "js-171",
+    question:
+      "Which unsigned bitwise operation is NOT defined for BigInt values, and why?",
+    options: [
+      "Unsigned right shift (`>>>`) — because a `BigInt` does NOT have a fixed width, so technically it has no 'highest bit' to define an unsigned interpretation",
+      "Addition (`+`) is not defined for BigInt",
+      "All bitwise operations are undefined for BigInt",
+      "Multiplication (`*`) is not defined for BigInt",
+    ],
+    answer:
+      "Unsigned right shift (`>>>`) — because a `BigInt` does NOT have a fixed width, so technically it has no 'highest bit' to define an unsigned interpretation",
+    answerIndex: 0,
+    explanation:
+      "Since BigInt is arbitrary-precision (no fixed bit width), there's no well-defined notion of the 'sign bit' that unsigned right shift needs to ignore, so `>>>` throws a `TypeError` for BigInt operands.",
+  },
+  {
+    id: "js-172",
+    question:
+      "Can you mix `BigInt` and regular `Number` values directly in arithmetic, e.g. `1n + 2`?",
+    options: [
+      "Yes, they're freely interchangeable",
+      "No — this throws `TypeError: Cannot mix BigInt and other types`, because BigInt is NEITHER a subset NOR a superset of numbers, and implicit conversion on either side could lose precision",
+      "Yes, but only for addition, not other operators",
+      "Yes, but the BigInt is always silently converted to `0`",
+    ],
+    answer:
+      "No — this throws `TypeError: Cannot mix BigInt and other types`, because BigInt is NEITHER a subset NOR a superset of numbers, and implicit conversion on either side could lose precision",
+    answerIndex: 1,
+    explanation:
+      "You must EXPLICITLY convert one side (e.g. `Number(1n) + 2` or `1n + BigInt(2)`) to combine them, since JavaScript won't implicitly choose a conversion direction that might lose precision.",
+  },
+  {
+    id: "js-173",
+    question:
+      "Can you COMPARE (not arithmetically combine) a BigInt with a regular Number, e.g. `1n > 2`?",
+    options: [
+      "No, comparisons between BigInt and Number always throw",
+      "Yes — you CAN compare BigInts with numbers using relational/equality operators, e.g. `1n > 2` evaluates to `false`, and `3 > 2n` evaluates to `true`",
+      "Only strict equality (`===`) works between BigInt and Number, not `>`/`<`",
+      "Comparisons silently coerce the BigInt to `0`",
+    ],
+    answer:
+      "Yes — you CAN compare BigInts with numbers using relational/equality operators, e.g. `1n > 2` evaluates to `false`, and `3 > 2n` evaluates to `true`",
+    answerIndex: 1,
+    explanation:
+      "While arithmetic MIXING of BigInt and Number is disallowed, COMPARISON between the two types is explicitly supported.",
+  },
+  {
+    id: "js-174",
+    question:
+      'What does the string concatenation operator `+` do, e.g. `"my " + "string"`, and can `+=` also be used for string concatenation?',
+    options: [
+      'It CONCATENATES two string values together, returning a new combined string; YES, `+=` can also be used as a shorthand for string concatenation, e.g. `myString += "bet";`',
+      "It only works for numeric values; strings must use a separate `.concat()` method",
+      "It converts both strings to numbers first",
+      "`+=` cannot be used for string concatenation, only `+`",
+    ],
+    answer:
+      'It CONCATENATES two string values together, returning a new combined string; YES, `+=` can also be used as a shorthand for string concatenation, e.g. `myString += "bet";`',
+    answerIndex: 0,
+    explanation:
+      "String concatenation with `+` (and its shorthand `+=`) is one of the most common uses of the `+` operator alongside its numeric addition role.",
+  },
+  {
+    id: "js-175",
+    question:
+      "What is unique about the CONDITIONAL (ternary) operator (`condition ? val1 : val2`) among JavaScript's operators?",
+    options: [
+      "It is the ONLY JavaScript operator that takes THREE operands",
+      "It's the only operator that can't be nested",
+      "It's the only operator that always returns a boolean",
+      "It's the only operator that requires parentheses around each operand",
+    ],
+    answer: "It is the ONLY JavaScript operator that takes THREE operands",
+    answerIndex: 0,
+    explanation:
+      "This is why it's called the 'ternary' operator — it's the sole operator in JavaScript with three operands (condition, true-value, false-value).",
+  },
+  {
+    id: "js-176",
+    question:
+      "What does the COMMA operator (`,`) do, e.g. inside a `for` loop's `afterthought` clause (`i++, j--`), and where is it primarily recommended for use?",
+    options: [
+      "It EVALUATES BOTH of its operands and returns the value of the LAST one; it's PRIMARILY used inside a `for` loop to update multiple variables each iteration — using it elsewhere is 'regarded bad style'",
+      "It's used to separate function arguments and has no standalone operator form",
+      "It converts its operands into an array",
+      "It's a synonym for the logical AND operator",
+    ],
+    answer:
+      "It EVALUATES BOTH of its operands and returns the value of the LAST one; it's PRIMARILY used inside a `for` loop to update multiple variables each iteration — using it elsewhere is 'regarded bad style'",
+    answerIndex: 0,
+    explanation:
+      "The comma operator lets `for (let i = 0, j = 9; i <= j; i++, j--)` update both `i` and `j` in the afterthought clause of a single `for` loop.",
+  },
+  {
+    id: "js-177",
+    question:
+      "What does the `delete` operator return if it SUCCEEDS at removing a property, versus if the operation is NOT possible, e.g. `delete Math.PI;`?",
+    options: [
+      "It returns `true` if the operation is POSSIBLE (succeeds); it returns `false` if the operation is NOT possible — e.g. `delete Math.PI` returns `false` because non-configurable built-in properties can't be deleted",
+      "It always returns `undefined` regardless of success",
+      "It throws an error if the property can't be deleted",
+      "It always returns `true`, even on failure",
+    ],
+    answer:
+      "It returns `true` if the operation is POSSIBLE (succeeds); it returns `false` if the operation is NOT possible — e.g. `delete Math.PI` returns `false` because non-configurable built-in properties can't be deleted",
+    answerIndex: 0,
+    explanation:
+      "This is why `delete myObj.h;` (a user-defined property) returns `true`, but `delete Math.PI;` (a non-configurable built-in) returns `false` without throwing.",
+  },
+  {
+    id: "js-178",
+    question:
+      "What does the handbook say about DELETING ARRAY ELEMENTS with `delete`, e.g. `delete arr[1];`, in terms of the array's `length` and re-indexing?",
+    options: [
+      "Deleting an array element with `delete` is 'regarded as a bad practice' — the array's LENGTH is NOT affected, and OTHER elements are NOT re-indexed (it just leaves an empty slot); using array methods like `splice` is recommended instead for actual manipulation",
+      "Deleting an array element automatically shortens the array's `length` by one",
+      "Deleting an array element causes a `TypeError`",
+      "Deleting an array element always re-indexes all subsequent elements",
+    ],
+    answer:
+      "Deleting an array element with `delete` is 'regarded as a bad practice' — the array's LENGTH is NOT affected, and OTHER elements are NOT re-indexed (it just leaves an empty slot); using array methods like `splice` is recommended instead for actual manipulation",
+    answerIndex: 0,
+    explanation:
+      "Since arrays are just objects, `delete` technically works on them, but leaves an inconsistent hole rather than properly shrinking/reindexing the array — proper array methods should be used instead.",
+  },
+  {
+    id: "js-179",
+    question:
+      "What does `typeof null` return, and is this the 'expected' result semantically?",
+    options: [
+      'It returns `"object"` — this is a well-known historical quirk/inconsistency in JavaScript, since `null` is conceptually not an object',
+      'It returns `"null"`, matching its type name',
+      'It returns `"undefined"`',
+      "It throws a `TypeError`",
+    ],
+    answer:
+      'It returns `"object"` — this is a well-known historical quirk/inconsistency in JavaScript, since `null` is conceptually not an object',
+    answerIndex: 0,
+    explanation:
+      'This is explicitly listed in the examples: `typeof null` returns `"object"`, one of JavaScript\'s most famous longstanding quirks (also referenced in the TypeScript narrowing chapter).',
+  },
+  {
+    id: "js-180",
+    question:
+      "What does `typeof` return for a function, e.g. `typeof myFun` where `myFun` is an arrow function, or `typeof Date` (a built-in constructor)?",
+    options: [
+      '`"function"` for both — functions (including built-in constructors and arrow functions) are reported as `"function"` by `typeof`',
+      '`"object"` for both',
+      '`"function"` for arrow functions only; `"object"` for `Date`',
+      '`"constructor"` for `Date`, and `"function"` for `myFun`',
+    ],
+    answer:
+      '`"function"` for both — functions (including built-in constructors and arrow functions) are reported as `"function"` by `typeof`',
+    answerIndex: 0,
+    explanation:
+      'Per the examples: `typeof myFun` returns `"function"`, and `typeof Date` also returns `"function"` (since `Date` itself is a constructor function).',
+  },
+  {
+    id: "js-181",
+    question: "What does the `void` operator do, e.g. `void expression`?",
+    options: [
+      "It specifies an expression to be EVALUATED WITHOUT RETURNING A VALUE — the expression still runs (for any side effects), but the overall `void` expression itself always evaluates to `undefined`",
+      "It deletes the expression's result from memory",
+      "It converts the expression's result to a boolean",
+      "It prevents the expression from ever executing",
+    ],
+    answer:
+      "It specifies an expression to be EVALUATED WITHOUT RETURNING A VALUE — the expression still runs (for any side effects), but the overall `void` expression itself always evaluates to `undefined`",
+    answerIndex: 0,
+    explanation:
+      '`void` is commonly used to explicitly discard a value while still evaluating an expression for its side effects, e.g. in `void 0` or certain `href="javascript:void(0)"` legacy patterns.',
+  },
+  {
+    id: "js-182",
+    question:
+      'What does the `in` relational operator do, e.g. `"make" in myCar`?',
+    options: [
+      "It returns `true` if the SPECIFIED PROPERTY is present IN the specified object",
+      "It checks whether a value is an element of an array by value, not by property name",
+      "It converts the left operand to a string and checks substring containment",
+      "It's only usable with `Map` objects, not plain objects",
+    ],
+    answer:
+      "It returns `true` if the SPECIFIED PROPERTY is present IN the specified object",
+    answerIndex: 0,
+    explanation:
+      'For arrays, `in` checks by INDEX (e.g. `0 in trees` checks if index 0 exists), not by value — checking `"bay" in trees` (a value, not an index) returns `false`.',
+  },
+  {
+    id: "js-183",
+    question:
+      'Given `const trees = ["redwood", "bay", "cedar", "oak", "maple"];`, why does `"bay" in trees` return `false`, even though `"bay"` IS a value in the array?',
+    options: [
+      "Because `in` checks for PROPERTY NAMES/INDICES, not VALUES — you must specify the INDEX NUMBER (like `1 in trees`), not the value stored at that index",
+      "Because `trees` isn't a valid array",
+      'Because `"bay"` is misspelled',
+      "Because `in` only works with plain objects, not arrays at all",
+    ],
+    answer:
+      "Because `in` checks for PROPERTY NAMES/INDICES, not VALUES — you must specify the INDEX NUMBER (like `1 in trees`), not the value stored at that index",
+    answerIndex: 0,
+    explanation:
+      "This directly illustrates the `in`-operator caveat explicitly noted in the examples: array indices are the 'property names' being checked, not the stored values.",
+  },
+  {
+    id: "js-184",
+    question:
+      "What does the `instanceof` operator return, e.g. `obj instanceof Map`, and what is a common use case for it?",
+    options: [
+      "Returns `true` if the specified OBJECT is of the specified OBJECT TYPE; commonly used to CONFIRM the type of an object at runtime, e.g. branching to different exception-handling code based on the TYPE of a caught exception",
+      "Returns the constructor function's name as a string",
+      "Only usable with primitive values, never objects",
+      "Returns `true` only if the object was created with the `new` keyword and that keyword specifically",
+    ],
+    answer:
+      "Returns `true` if the specified OBJECT is of the specified OBJECT TYPE; commonly used to CONFIRM the type of an object at runtime, e.g. branching to different exception-handling code based on the TYPE of a caught exception",
+    answerIndex: 0,
+    explanation:
+      "`instanceof` checks whether an object's prototype chain includes the specified constructor's prototype, useful for runtime type verification (like distinguishing exception types in a `catch` block).",
+  },
+  {
+    id: "js-185",
+    question:
+      "What does `this` refer to when a function is attached to an object AS A METHOD and called that way, per the `getFullName`/`person1`/`person2` example?",
+    options: [
+      "It refers to the OBJECT that the method is CALLED ON — the SAME function attached to `person1` and `person2` produces DIFFERENT results because `this` refers to whichever object it was invoked through",
+      "It always refers to the global object regardless of how the function is called",
+      "It refers to the function itself, not any object",
+      "It always refers to the object where the function was originally DEFINED, not where it's called from",
+    ],
+    answer:
+      "It refers to the OBJECT that the method is CALLED ON — the SAME function attached to `person1` and `person2` produces DIFFERENT results because `this` refers to whichever object it was invoked through",
+    answerIndex: 0,
+    explanation:
+      "This is demonstrated by attaching the SAME `getFullName` function to two different objects — `this.firstName`/`this.lastName` resolve differently depending on which object called the method (`person1.getFullName()` vs. `person2.getFullName()`).",
+  },
+  {
+    id: "js-186",
+    question:
+      "What does the OPTIONAL CHAINING syntax (`?.`) do, e.g. `maybeObject?.property`?",
+    options: [
+      "It performs the chained operation ONLY if the object is DEFINED and NON-NULL; OTHERWISE it SHORT-CIRCUITS and returns `undefined` — this avoids a `TypeError` when operating on a value that might be `null`/`undefined`",
+      "It always throws a `TypeError` if the object is `null`/`undefined`, just with a clearer message",
+      "It converts `null`/`undefined` values to an empty object automatically",
+      "It only works with function calls, not property access",
+    ],
+    answer:
+      "It performs the chained operation ONLY if the object is DEFINED and NON-NULL; OTHERWISE it SHORT-CIRCUITS and returns `undefined` — this avoids a `TypeError` when operating on a value that might be `null`/`undefined`",
+    answerIndex: 0,
+    explanation:
+      "Optional chaining works for property access (`?.property`), computed property access (`?.[property]`), and function calls (`?.()`), all short-circuiting safely on `null`/`undefined`.",
+  },
+  {
+    id: "js-187",
+    question:
+      "What is the `super` keyword used for, per the brief mention in 'Basic expressions'?",
+    options: [
+      "To call FUNCTIONS on an object's PARENT — useful with classes, e.g. to call the parent constructor (`super(args)`) or a parent method (`super.functionOnParent(args)`)",
+      "To create a superclass dynamically at runtime",
+      "To access static members of the current class",
+      "A synonym for the `new` operator",
+    ],
+    answer:
+      "To call FUNCTIONS on an object's PARENT — useful with classes, e.g. to call the parent constructor (`super(args)`) or a parent method (`super.functionOnParent(args)`)",
+    answerIndex: 0,
+    explanation:
+      "`super` provides access to a parent class's constructor and methods from within a derived class, most commonly for calling the parent constructor or overridden methods.",
+  },
+  {
+    id: "js-188",
+    question:
+      "What underlying format are JavaScript numbers implemented in, and up to what integer value can be represented EXACTLY?",
+    options: [
+      "Double-precision 64-bit binary format IEEE 754; integer values up to ±2^53 − 1 can be represented exactly",
+      "Single-precision 32-bit floating point; integers up to ±2^24 − 1",
+      "Arbitrary-precision decimal; all integers are exact",
+      "Double-precision, but integers can only go up to ±2^32 − 1",
+    ],
+    answer:
+      "Double-precision 64-bit binary format IEEE 754; integer values up to ±2^53 − 1 can be represented exactly",
+    answerIndex: 0,
+    explanation:
+      "This is the standard floating-point format JavaScript uses for all numbers (not just floats), with exact integer representation limited by the 53-bit mantissa precision.",
+  },
+  {
+    id: "js-189",
+    question:
+      "Besides representing floating-point numbers, what THREE symbolic values does the number type have?",
+    options: [
+      "`Infinity`, `-Infinity`, and `NaN` (not-a-number)",
+      "`Zero`, `One`, and `Undefined`",
+      "`Positive`, `Negative`, and `Zero`",
+      "`True`, `False`, and `Null`",
+    ],
+    answer: "`Infinity`, `-Infinity`, and `NaN` (not-a-number)",
+    answerIndex: 0,
+    explanation:
+      "These three special symbolic values extend the number type beyond ordinary finite numeric values, representing overflow and invalid arithmetic results.",
+  },
+  {
+    id: "js-190",
+    question:
+      "Given `0888` and `0777` as legacy leading-zero literals, why does `0888` parse as DECIMAL `888` while `0777` parses as OCTAL (`511` in decimal)?",
+    options: [
+      "If ALL digits after the leading `0` are SMALLER than `8`, the number is interpreted as OCTAL; `0888` contains an `8`, which is invalid in octal, so it falls back to being parsed as DECIMAL instead",
+      "`0888` and `0777` are actually parsed identically",
+      "The number of digits after the leading zero determines the base",
+      "This distinction only applies in non-strict mode with no other rule",
+    ],
+    answer:
+      "If ALL digits after the leading `0` are SMALLER than `8`, the number is interpreted as OCTAL; `0888` contains an `8`, which is invalid in octal, so it falls back to being parsed as DECIMAL instead",
+    answerIndex: 0,
+    explanation:
+      "This is the legacy octal-detection heuristic: a leading `0` followed by all-valid-octal-digits (0-7) is treated as octal; any invalid octal digit (like `8` or `9`) makes it fall back to decimal.",
+  },
+  {
+    id: "js-191",
+    question:
+      "Do leading-`0`-prefixed number literals (interpreted as either octal or decimal via the legacy rule) cause a `SyntaxError` in STRICT mode?",
+    options: [
+      "No, strict mode has no effect on numeric literal syntax",
+      "Yes — number literals prefixed with a bare `0` (whether interpreted as octal or decimal via the legacy rule) CAUSE A SYNTAX ERROR in strict mode; you should use the `0o` prefix instead",
+      "Only octal-interpreted literals throw in strict mode; decimal-interpreted ones are fine",
+      "Only decimal-interpreted literals throw in strict mode; octal-interpreted ones are fine",
+    ],
+    answer:
+      "Yes — number literals prefixed with a bare `0` (whether interpreted as octal or decimal via the legacy rule) CAUSE A SYNTAX ERROR in strict mode; you should use the `0o` prefix instead",
+    answerIndex: 1,
+    explanation:
+      "This legacy ambiguous syntax is disallowed under strict mode entirely, pushing developers toward the unambiguous `0o` prefix for octal literals.",
+  },
+  {
+    id: "js-192",
+    question:
+      "What error is thrown if the digits after a binary literal's `0b`/`0B` prefix are NOT `0` or `1`?",
+    options: [
+      "`SyntaxError: Missing binary digits after 0b`",
+      "`TypeError: Invalid binary literal`",
+      "`RangeError: Binary digit out of range`",
+      "No error is thrown; invalid digits are silently ignored",
+    ],
+    answer: "`SyntaxError: Missing binary digits after 0b`",
+    answerIndex: 0,
+    explanation:
+      "Binary literals strictly require only `0` or `1` digits after the `0b`/`0B` prefix; anything else triggers this specific syntax error.",
+  },
+  {
+    id: "js-193",
+    question:
+      "What is the STANDARD (non-legacy) syntax for an octal number literal, and what happens with the LEGACY syntax if the digits after the leading `0` fall OUTSIDE the range 0-7?",
+    options: [
+      "Standard syntax uses a `0o`/`0O` prefix; with the LEGACY syntax (`0`-prefix), if digits are outside 0-7, the number is instead interpreted as DECIMAL",
+      "Standard syntax uses `0x`; legacy syntax always throws for out-of-range digits",
+      "Standard syntax uses `0b`; there is no legacy octal syntax at all",
+      "Both standard and legacy syntax always throw for out-of-range digits",
+    ],
+    answer:
+      "Standard syntax uses a `0o`/`0O` prefix; with the LEGACY syntax (`0`-prefix), if digits are outside 0-7, the number is instead interpreted as DECIMAL",
+    answerIndex: 0,
+    explanation:
+      "This matches the general rule described earlier for legacy leading-zero literals: invalid octal digits cause a fallback interpretation as decimal, rather than an error (outside strict mode).",
+  },
+  {
+    id: "js-194",
+    question:
+      "What error is thrown for a hexadecimal literal like `0xG5` where digits after `0x` fall outside the valid range `0123456789ABCDEF`?",
+    options: [
+      "`SyntaxError: Identifier starts immediately after numeric literal`",
+      "`TypeError: Invalid hexadecimal digit`",
+      "`RangeError: Hex out of bounds`",
+      "It's silently truncated at the invalid digit",
+    ],
+    answer:
+      "`SyntaxError: Identifier starts immediately after numeric literal`",
+    answerIndex: 0,
+    explanation:
+      "This specific error message reflects that the invalid character is being parsed as the start of a separate identifier immediately following the numeric literal, rather than as part of the number.",
+  },
+  {
+    id: "js-195",
+    question:
+      "What does `5e1` evaluate to, using JavaScript's exponentiation number notation?",
+    options: ["`50` (5 × 10^1)", "`5.1`", "`51`", "`0.5`"],
+    answer: "`50` (5 × 10^1)",
+    answerIndex: 0,
+    explanation:
+      "The `e`/`E` exponent notation multiplies the base number by 10 raised to the given (optionally signed) exponent — `5e1` = `5 × 10¹` = `50`.",
+  },
+  {
+    id: "js-196",
+    question:
+      "What are NUMERIC SEPARATORS, e.g. `1_000_000_000_000`, and what character is used?",
+    options: [
+      "An UNDERSCORE (`_`) that can be inserted BETWEEN DIGITS in ANY of the number literal syntaxes (decimal, binary, octal, hex, BigInt) purely to improve READABILITY",
+      "A comma that must be used for numbers over 1000",
+      "A special syntax only valid in binary literals",
+      "A feature that changes the number's actual numeric value",
+    ],
+    answer:
+      "An UNDERSCORE (`_`) that can be inserted BETWEEN DIGITS in ANY of the number literal syntaxes (decimal, binary, octal, hex, BigInt) purely to improve READABILITY",
+    answerIndex: 0,
+    explanation:
+      "Numeric separators are purely a source-code readability aid and have zero effect on the actual numeric value — the underscores are simply ignored by the parser.",
+  },
+  {
+    id: "js-197",
+    question:
+      "How should you correctly access the Number object's constant properties, like `Number.MAX_VALUE`?",
+    options: [
+      "As a property of the PREDEFINED `Number` object itself — NOT as a property of a `Number` object you create yourself",
+      "Only via `new Number().MAX_VALUE`",
+      "Only inside a `try...catch` block",
+      "Only after calling `Number.initialize()`",
+    ],
+    answer:
+      "As a property of the PREDEFINED `Number` object itself — NOT as a property of a `Number` object you create yourself",
+    answerIndex: 0,
+    explanation:
+      "MDN explicitly stresses that these constants (`MAX_VALUE`, `MIN_VALUE`, etc.) are static properties of the global `Number` object, unrelated to any instance you might construct.",
+  },
+  {
+    id: "js-198",
+    question: "What does `Number.EPSILON` represent?",
+    options: [
+      "The DIFFERENCE between `1` and the SMALLEST value GREATER than `1` that can be represented as a `Number` (approximately `2.22 × 10⁻¹⁶`)",
+      "The smallest positive representable number overall",
+      "The maximum safe integer",
+      "A synonym for `Number.MIN_VALUE`",
+    ],
+    answer:
+      "The DIFFERENCE between `1` and the SMALLEST value GREATER than `1` that can be represented as a `Number` (approximately `2.22 × 10⁻¹⁶`)",
+    answerIndex: 0,
+    explanation:
+      "`Number.EPSILON` quantifies the smallest meaningful gap between representable floating-point values near `1`, useful for floating-point comparison tolerances.",
+  },
+  {
+    id: "js-199",
+    question:
+      "What is `Number.MAX_SAFE_INTEGER`, and what value does it correspond to?",
+    options: [
+      "The MAXIMUM SAFE INTEGER in JavaScript — `+2^53 − 1`, or `+9007199254740991`",
+      "The largest representable positive number overall (`Number.MAX_VALUE`)",
+      "`2^64 − 1`",
+      "`Infinity`",
+    ],
+    answer:
+      "The MAXIMUM SAFE INTEGER in JavaScript — `+2^53 − 1`, or `+9007199254740991`",
+    answerIndex: 0,
+    explanation:
+      "This is the largest integer that can be represented EXACTLY (without precision loss) given the number type's 53-bit mantissa — distinct from `Number.MAX_VALUE`, which is much larger but loses integer precision.",
+  },
+  {
+    id: "js-200",
+    question:
+      "What does `Number.isNaN()` provide over the original GLOBAL `isNaN()` function?",
+    options: [
+      "It's described as a 'more ROBUST version' of the original global `isNaN()`",
+      "It's functionally identical, just namespaced differently",
+      "It's slower but more accurate",
+      "It only works with string arguments, unlike the global version",
+    ],
+    answer:
+      "It's described as a 'more ROBUST version' of the original global `isNaN()`",
+    answerIndex: 0,
+    explanation:
+      "The global `isNaN()` coerces its argument to a number before checking (which can produce surprising `true` results for non-numeric values), while `Number.isNaN()` only returns `true` for the actual `NaN` value without that coercion.",
+  },
+  {
+    id: "js-201",
+    question:
+      "What is the difference between `toFixed()` and `toPrecision()` on `Number.prototype`?",
+    options: [
+      "`toFixed()` returns a string representing the number in FIXED-POINT notation with a specified number of digits AFTER the decimal point; `toPrecision()` returns a string with a specified TOTAL number of significant digits in fixed-point notation",
+      "They are exact synonyms with no functional difference",
+      "`toFixed()` only works with integers; `toPrecision()` only works with decimals",
+      "`toPrecision()` always returns exponential notation, unlike `toFixed()`",
+    ],
+    answer:
+      "`toFixed()` returns a string representing the number in FIXED-POINT notation with a specified number of digits AFTER the decimal point; `toPrecision()` returns a string with a specified TOTAL number of significant digits in fixed-point notation",
+    answerIndex: 0,
+    explanation:
+      "`toFixed(n)` controls decimal places specifically, while `toPrecision(n)` controls the total count of significant digits across the whole number.",
+  },
+  {
+    id: "js-202",
+    question:
+      "Should you ever create your OWN instance of the `Math` object (e.g. `new Math()`)?",
+    options: [
+      "Yes, this is required before using any `Math` methods",
+      "No — 'unlike many other objects, you never create a Math object of your own. You always use the BUILT-IN Math object.'",
+      "Only if you need custom mathematical constants",
+      "Only in strict mode",
+    ],
+    answer:
+      "No — 'unlike many other objects, you never create a Math object of your own. You always use the BUILT-IN Math object.'",
+    answerIndex: 1,
+    explanation:
+      "`Math` is a static, non-constructible built-in object — all its properties and methods are accessed directly as `Math.PI`, `Math.sin()`, etc., with no instantiation involved.",
+  },
+  {
+    id: "js-203",
+    question:
+      "What unit does `Math.sin()` (and the other trigonometric methods) expect its argument to be in?",
+    options: [
+      "RADIANS — 'all trigonometric methods of Math take arguments in radians'",
+      "Degrees",
+      "Gradians",
+      "Turns (full rotations)",
+    ],
+    answer:
+      "RADIANS — 'all trigonometric methods of Math take arguments in radians'",
+    answerIndex: 0,
+    explanation:
+      "This is an important gotcha for developers used to degree-based trigonometry elsewhere — JavaScript's `Math` trig functions require radian input.",
+  },
+  {
+    id: "js-204",
+    question:
+      "What is the ONE shortcoming of regular number values that motivates the existence of `BigInt`?",
+    options: [
+      "They only have 64 bits, and due to IEEE 754 encoding, cannot represent any integer LARGER than `Number.MAX_SAFE_INTEGER` ACCURATELY",
+      "They can't represent negative numbers",
+      "They're slower to compute than strings",
+      "They can't be used in arithmetic at all",
+    ],
+    answer:
+      "They only have 64 bits, and due to IEEE 754 encoding, cannot represent any integer LARGER than `Number.MAX_SAFE_INTEGER` ACCURATELY",
+    answerIndex: 0,
+    explanation:
+      "`BigInt` was introduced specifically to represent arbitrarily large integers exactly, beyond what the standard `number` type can accurately hold.",
+  },
+  {
+    id: "js-205",
+    question:
+      "Why does constructing a BigInt from a STRING (e.g. `BigInt(\"-1234567890987654321\")`) 'prevent loss of precision', compared to using a long NUMBER literal directly?",
+    options: [
+      "Because a long number LITERAL first gets parsed/represented as a regular `number` (with its limited 53-bit integer precision) BEFORE being converted, potentially already losing precision — whereas a STRING is parsed directly into the exact BigInt value without that intermediate lossy step",
+      "Because strings are always more accurate than numbers for any purpose",
+      "Because `BigInt()` ignores number arguments entirely",
+      "Because string parsing is faster than number parsing",
+    ],
+    answer:
+      "Because a long number LITERAL first gets parsed/represented as a regular `number` (with its limited 53-bit integer precision) BEFORE being converted, potentially already losing precision — whereas a STRING is parsed directly into the exact BigInt value without that intermediate lossy step",
+    answerIndex: 0,
+    explanation:
+      "This is why the handbook notes 'long number literals don't represent what they seem like' — passing a very large NUMBER literal to `BigInt()` may already have lost precision before conversion even happens, so a string source is safer for very large values.",
+  },
+  {
+    id: "js-206",
+    question:
+      "Given `const bigintDiv = 5n / 2n;`, what does this evaluate to, and why?",
+    options: [
+      "`2n` — because BigInt CANNOT represent FLOATING-POINT numbers, so division ROUNDS TOWARD ZERO (there's no `2.5` in BigInt)",
+      "`2.5n`",
+      "It throws a `TypeError`",
+      "`3n`, rounding up instead of down",
+    ],
+    answer:
+      "`2n` — because BigInt CANNOT represent FLOATING-POINT numbers, so division ROUNDS TOWARD ZERO (there's no `2.5` in BigInt)",
+    answerIndex: 0,
+    explanation:
+      "Since BigInt only represents integers, any division that would otherwise produce a fractional result gets truncated toward zero.",
+  },
+  {
+    id: "js-207",
+    question:
+      "Can `Math` object functions (like `Math.sqrt()`) be used directly on `BigInt` values?",
+    options: [
+      "Yes, `Math` functions work seamlessly with both `number` and `BigInt`",
+      "No — 'Math functions cannot be used on BigInt values; they only work with numbers'",
+      "Only `Math.abs()` works with BigInt; other functions don't",
+      "Only if the BigInt is first converted using `String()`",
+    ],
+    answer:
+      "No — 'Math functions cannot be used on BigInt values; they only work with numbers'",
+    answerIndex: 1,
+    explanation:
+      "This is an explicit limitation: the entire `Math` object's methods are designed for regular `number` values only, not `BigInt`.",
+  },
+  {
+    id: "js-208",
+    question:
+      "What guidance does MDN give for choosing between `BigInt` and regular `number`?",
+    options: [
+      "The precision of `number` should accommodate most day-to-day tasks already; `BigInt` is 'most suitable for handling BINARY DATA' and interoperating with wide-integer types from other languages",
+      "Always use `BigInt` for any numeric value, regardless of size",
+      "Always use `number`; `BigInt` should never be used in production code",
+      "The choice depends entirely on whether the value is positive or negative",
+    ],
+    answer:
+      "The precision of `number` should accommodate most day-to-day tasks already; `BigInt` is 'most suitable for handling BINARY DATA' and interoperating with wide-integer types from other languages",
+    answerIndex: 0,
+    explanation:
+      "This reflects the practical guidance: `BigInt` is a specialized tool for cases genuinely needing arbitrary-precision integers, not a general-purpose replacement for `number`.",
+  },
+  {
+    id: "js-209",
+    question:
+      "What is the underlying representation of JavaScript's `String` type, and what does the LENGTH of a string measure?",
+    options: [
+      "A set of 'elements' of 16-BIT UNSIGNED INTEGER VALUES (UTF-16 code UNITS); the LENGTH is the number of these elements (not necessarily the number of visible characters, for characters outside the Basic Multilingual Plane)",
+      "A sequence of raw bytes (8-bit values)",
+      "An array of Unicode code POINTS, one per array index",
+      "A linked list of individual grapheme clusters",
+    ],
+    answer:
+      "A set of 'elements' of 16-BIT UNSIGNED INTEGER VALUES (UTF-16 code UNITS); the LENGTH is the number of these elements (not necessarily the number of visible characters, for characters outside the Basic Multilingual Plane)",
+    answerIndex: 0,
+    explanation:
+      "JavaScript strings are UTF-16 encoded, with each 'element'/index representing one 16-bit code unit — some characters (like emoji) require TWO code units (a surrogate pair), which can make `.length` differ from the visual character count.",
+  },
+  {
+    id: "js-210",
+    question:
+      "Within a string literal, what characters CANNOT be entered LITERALLY without special handling?",
+    options: [
+      "The BACKSLASH (`\\`, starts an escape sequence), the QUOTE CHARACTER used to enclose the string (terminates it), and an unescaped NEWLINE character (a syntax error if not preceded by a backslash)",
+      "Only digits and letters cannot be entered literally",
+      "Nothing; all characters can always be entered literally in a string literal",
+      "Only whitespace characters require escaping",
+    ],
+    answer:
+      "The BACKSLASH (`\\`, starts an escape sequence), the QUOTE CHARACTER used to enclose the string (terminates it), and an unescaped NEWLINE character (a syntax error if not preceded by a backslash)",
+    answerIndex: 0,
+    explanation:
+      "These three cases are the specific exceptions listed where literal characters need escaping or special handling within ordinary (non-template) string literals.",
+  },
+  {
+    id: "js-211",
+    question:
+      "What does the HEXADECIMAL escape sequence `\\xA9` represent, and how many hex digits does it always use?",
+    options: [
+      "It represents the character `©` (copyright symbol); it always uses EXACTLY TWO hexadecimal digits following `\\x`",
+      "It always uses four hexadecimal digits",
+      "It represents a binary value, not a character",
+      "It's a deprecated syntax with no defined meaning",
+    ],
+    answer:
+      "It represents the character `©` (copyright symbol); it always uses EXACTLY TWO hexadecimal digits following `\\x`",
+    answerIndex: 0,
+    explanation:
+      "The `\\xXX` hexadecimal escape sequence is fixed at two hex digits, limiting it to representing the Latin-1 character range (0x00-0xFF).",
+  },
+  {
+    id: "js-212",
+    question:
+      "How many hexadecimal digits does a standard UNICODE escape sequence (`\\u00A9`) require, minimum?",
+    options: [
+      "At least FOUR hexadecimal digits following `\\u`",
+      "Exactly two digits, same as `\\x`",
+      "Exactly six digits",
+      "A variable number, from one to eight digits",
+    ],
+    answer: "At least FOUR hexadecimal digits following `\\u`",
+    answerIndex: 0,
+    explanation:
+      "Standard Unicode escapes (`\\uXXXX`) require a fixed four-digit hex code, covering the Basic Multilingual Plane (BMP).",
+  },
+  {
+    id: "js-213",
+    question:
+      "What advantage does the UNICODE CODE POINT escape syntax (`\\u{2F804}`) offer over standard four-digit Unicode escapes (`\\uD87E\\uDC04`)?",
+    options: [
+      "It lets you escape ANY character using hexadecimal numbers up to `0x10FFFF` directly, WITHOUT needing to manually write out the SURROGATE HALVES separately (as the four-digit escapes require for characters outside the BMP)",
+      "It's faster to parse at runtime",
+      "It only works for ASCII characters, unlike `\\u`",
+      "It requires fewer total characters than `\\x` escapes always",
+    ],
+    answer:
+      "It lets you escape ANY character using hexadecimal numbers up to `0x10FFFF` directly, WITHOUT needing to manually write out the SURROGATE HALVES separately (as the four-digit escapes require for characters outside the BMP)",
+    answerIndex: 0,
+    explanation:
+      "This is a more convenient, single-escape way to represent characters outside the Basic Multilingual Plane (which otherwise require a manually-computed surrogate pair with the older `\\uXXXX` syntax).",
+  },
+  {
+    id: "js-214",
+    question:
+      "Into which FIVE categories does MDN group `String.prototype` methods?",
+    options: [
+      "Query, Search, Composition, Decomposition, and Transformation",
+      "Read, Write, Delete, Update, and Create",
+      "Static, Instance, Prototype, Global, and Local",
+      "Numeric, Boolean, Object, Array, and Function",
+    ],
+    answer: "Query, Search, Composition, Decomposition, and Transformation",
+    answerIndex: 0,
+    explanation:
+      "These five functional categories organize the many `String.prototype` methods: getting characters (Query), finding substrings (Search), joining strings (Composition), splitting strings (Decomposition), and producing modified copies (Transformation).",
+  },
+  {
+    id: "js-215",
+    question:
+      "Which category do `padStart()`, `padEnd()`, `concat()`, and `repeat()` fall under, per MDN's grouping?",
+    options: [
+      "Composition — methods that COMBINE strings into a LONGER string",
+      "Decomposition — methods that break a string into smaller parts",
+      "Query — methods that get a character or character code at an index",
+      "Search — methods that find substrings matching a pattern",
+    ],
+    answer: "Composition — methods that COMBINE strings into a LONGER string",
+    answerIndex: 0,
+    explanation:
+      "These methods all extend or join strings together (padding, concatenating, repeating), fitting the 'Composition' category.",
+  },
+  {
+    id: "js-216",
+    question:
+      "What delimiter distinguishes a TEMPLATE LITERAL from a regular string literal, and what syntax marks an embedded PLACEHOLDER within it?",
+    options: [
+      "Template literals use BACKTICK (grave accent, `` ` ``) characters; placeholders are marked with a DOLLAR SIGN and CURLY BRACES: `${expression}`",
+      "Template literals use triple quotes; placeholders use `%s`",
+      "Template literals use double backticks; placeholders use `{{expression}}`",
+      "Template literals use single quotes exclusively; placeholders use `#{expression}`",
+    ],
+    answer:
+      "Template literals use BACKTICK (grave accent, `` ` ``) characters; placeholders are marked with a DOLLAR SIGN and CURLY BRACES: `${expression}`",
+    answerIndex: 0,
+    explanation:
+      "This is the standard template literal syntax that enables both multi-line strings and expression interpolation.",
+  },
+  {
+    id: "js-217",
+    question:
+      "How do template literals simplify writing MULTI-LINE strings, compared to using a regular string literal with a backslash-escaped newline?",
+    options: [
+      "With template literals, any NEW LINE CHARACTER inserted directly in the source is simply PART of the string — no backslash-escaping trick is needed, unlike regular string literals which require `\\` before an actual line break",
+      "Template literals don't support multi-line strings at all; only regular strings do",
+      "Template literals require an explicit `\\n` for every line break, same as regular strings",
+      "There's no difference; both syntaxes handle multi-line strings identically",
+    ],
+    answer:
+      "With template literals, any NEW LINE CHARACTER inserted directly in the source is simply PART of the string — no backslash-escaping trick is needed, unlike regular string literals which require `\\` before an actual line break",
+    answerIndex: 0,
+    explanation:
+      "This is a major ergonomic improvement: template literals natively support literal line breaks in the source becoming actual newlines in the string, without the older backslash-continuation workaround.",
+  },
+  {
+    id: "js-218",
+    question:
+      "Does JavaScript have a dedicated 'date' data TYPE (like a primitive `string` or `number`)?",
+    options: [
+      "No — 'JavaScript does not have a date data type'; you use the `Date` OBJECT and its methods instead",
+      "Yes, `date` is one of JavaScript's primitive types",
+      "Yes, but it's only available in Node.js, not browsers",
+      "Yes, dates are represented as a special subtype of `number`",
+    ],
+    answer:
+      "No — 'JavaScript does not have a date data type'; you use the `Date` OBJECT and its methods instead",
+    answerIndex: 0,
+    explanation:
+      "There's no built-in `date` primitive — the `Date` object provides date/time functionality through methods, not through a distinct language-level type.",
+  },
+  {
+    id: "js-219",
+    question: "Does the `Date` object have any PROPERTIES, or only methods?",
+    options: [
+      "It has a large number of methods for setting, getting, and manipulating dates, but it does NOT have any properties",
+      "It has both extensive properties and methods",
+      "It only has properties, no methods",
+      "It has neither properties nor methods; it's purely a constructor",
+    ],
+    answer:
+      "It has a large number of methods for setting, getting, and manipulating dates, but it does NOT have any properties",
+    answerIndex: 0,
+    explanation:
+      "This is explicitly noted: `Date` is entirely method-driven, with no directly accessible properties for date/time components.",
+  },
+  {
+    id: "js-220",
+    question:
+      "How does JavaScript store dates internally, and what is 'the epoch'?",
+    options: [
+      "As the number of MILLISECONDS since midnight at the beginning of January 1, 1970, UTC — that reference instant itself is called 'the epoch', similar to how Java stores dates",
+      "As the number of days since January 1, 2000",
+      "As a formatted string internally",
+      "As the number of SECONDS since January 1, 1970 (matching Unix timestamps exactly)",
+    ],
+    answer:
+      "As the number of MILLISECONDS since midnight at the beginning of January 1, 1970, UTC — that reference instant itself is called 'the epoch', similar to how Java stores dates",
+    answerIndex: 0,
+    explanation:
+      "JavaScript's internal representation uses MILLISECONDS since the epoch, distinguishing it from a Unix Timestamp (which counts SECONDS since the same reference instant).",
+  },
+  {
+    id: "js-221",
+    question:
+      "What is the valid RANGE of the `Date` object relative to the epoch?",
+    options: [
+      "-100,000,000 days to 100,000,000 days relative to the epoch",
+      "-1,000 years to 1,000 years relative to the epoch",
+      "Only dates within the 20th and 21st centuries",
+      "There is no defined range limit at all",
+    ],
+    answer: "-100,000,000 days to 100,000,000 days relative to the epoch",
+    answerIndex: 0,
+    explanation:
+      "This is the explicitly documented bound on how far the `Date` object can represent dates before or after the January 1, 1970 epoch.",
+  },
+  {
+    id: "js-222",
+    question: "What happens if you call `Date()` WITHOUT the `new` keyword?",
+    options: [
+      "It returns a STRING representing the CURRENT date and time (not a `Date` object)",
+      "It throws a `TypeError`",
+      "It behaves identically to `new Date()`, returning a `Date` object",
+      "It returns `undefined`",
+    ],
+    answer:
+      "It returns a STRING representing the CURRENT date and time (not a `Date` object)",
+    answerIndex: 0,
+    explanation:
+      "Calling `Date` as a plain function (without `new`) has fundamentally different behavior than constructing it — it just gives you a string, not an actual `Date` instance.",
+  },
+  {
+    id: "js-223",
+    question:
+      'What is the ISO-style date string form that is ALWAYS supported when constructing a `Date` from a string, e.g. `new Date("1995-12-25")`?',
+    options: [
+      "`YYYY-MM-DDTHH:mm:ss.sssZ` — and if hours/minutes/seconds are OMITTED, they are SET TO ZERO",
+      "`MM/DD/YYYY HH:mm:ss`",
+      "`DD-MM-YYYY`",
+      "There is no universally supported string format; it varies unpredictably by engine",
+    ],
+    answer:
+      "`YYYY-MM-DDTHH:mm:ss.sssZ` — and if hours/minutes/seconds are OMITTED, they are SET TO ZERO",
+    answerIndex: 0,
+    explanation:
+      "While OTHER date string forms may vary in support across JS engines, this specific ISO 8601-style form is guaranteed to be universally supported.",
+  },
+  {
+    id: "js-224",
+    question:
+      "What are the FOUR broad categories of `Date` object methods, per MDN?",
+    options: [
+      "'set' methods (setting values), 'get' methods (getting values), 'to' methods (returning string values), and `parse`/`UTC` methods (for parsing date strings)",
+      "Constructor methods, destructor methods, comparison methods, and formatting methods",
+      "Static methods and instance methods only — two categories, not four",
+      "Read methods, write methods, delete methods, and validate methods",
+    ],
+    answer:
+      "'set' methods (setting values), 'get' methods (getting values), 'to' methods (returning string values), and `parse`/`UTC` methods (for parsing date strings)",
+    answerIndex: 0,
+    explanation:
+      "These four categories organize `Date`'s extensive method set by their general purpose.",
+  },
+  {
+    id: "js-225",
+    question:
+      "Why is there a `getDay()` method (returning day of the week) but NO corresponding `setDay()` method?",
+    options: [
+      "Because the DAY OF THE WEEK is SET AUTOMATICALLY — it's derived from the date's other components, so it can't be independently set",
+      "Because `getDay()` is deprecated and shouldn't be used",
+      "Because `setDay()` exists but under a different name",
+      "Because days of the week are immutable primitive values",
+    ],
+    answer:
+      "Because the DAY OF THE WEEK is SET AUTOMATICALLY — it's derived from the date's other components, so it can't be independently set",
+    answerIndex: 0,
+    explanation:
+      "Since the day-of-week is a computed consequence of the actual calendar date, there's no independent value to 'set' — it always reflects whatever date the `Date` object represents.",
+  },
+  {
+    id: "js-226",
+    question:
+      "What INTEGER RANGE does the `Date` object use to represent MONTHS, and what does this mean for `getMonth()` on a December date?",
+    options: [
+      '0 (January) to 11 (December) — so for `xmas95 = new Date("1995-12-25");`, `xmas95.getMonth()` returns `11`, NOT `12`',
+      "1 (January) to 12 (December) — `getMonth()` would return `12` for December",
+      "0 (January) to 12 (December), a 13-value range",
+      "Months are represented as strings, not integers",
+    ],
+    answer:
+      '0 (January) to 11 (December) — so for `xmas95 = new Date("1995-12-25");`, `xmas95.getMonth()` returns `11`, NOT `12`',
+    answerIndex: 0,
+    explanation:
+      "This zero-indexed month numbering is a classic JavaScript `Date` gotcha — December is month `11`, not `12`.",
+  },
+  {
+    id: "js-227",
+    question:
+      "What INTEGER RANGE does the `Date` object use for the DAY OF THE WEEK (via `getDay()`)?",
+    options: [
+      "0 (Sunday) to 6 (Saturday)",
+      "1 (Sunday) to 7 (Saturday)",
+      "0 (Monday) to 6 (Sunday)",
+      "1 (Monday) to 7 (Sunday)",
+    ],
+    answer: "0 (Sunday) to 6 (Saturday)",
+    answerIndex: 0,
+    explanation:
+      "This is distinct from 'Date' (day of the MONTH, 1-31) — `getDay()` specifically returns the day of the WEEK, zero-indexed starting from Sunday.",
+  },
+  {
+    id: "js-228",
+    question:
+      "What does `getTime()` return, and why is it 'useful for comparing dates'?",
+    options: [
+      "The NUMBER OF MILLISECONDS since the epoch for a given `Date` object — since it returns a plain NUMBER, two dates' `getTime()` results can be directly subtracted/compared numerically",
+      "A formatted string representation of the date",
+      "The number of days since the epoch",
+      "A boolean indicating whether the date is in the past or future",
+    ],
+    answer:
+      "The NUMBER OF MILLISECONDS since the epoch for a given `Date` object — since it returns a plain NUMBER, two dates' `getTime()` results can be directly subtracted/compared numerically",
+    answerIndex: 0,
+    explanation:
+      "Converting `Date` objects to a raw millisecond count makes date arithmetic (like calculating the number of days between two dates) straightforward numeric subtraction.",
+  },
+  {
+    id: "js-229",
+    question:
+      "In the 'days left in the year' example, why does the code divide `(endYear.getTime() - today.getTime())` by `msPerDay` (`24 * 60 * 60 * 1000`)?",
+    options: [
+      "Because `getTime()` returns a difference in MILLISECONDS, and dividing by the number of milliseconds in a day CONVERTS that millisecond difference into a number of DAYS",
+      "Because `msPerDay` is required to initialize the `Date` object correctly",
+      "Because `getTime()` actually returns a difference in days already, and this division corrects a units mismatch elsewhere",
+      "This division has no real purpose and is purely stylistic",
+    ],
+    answer:
+      "Because `getTime()` returns a difference in MILLISECONDS, and dividing by the number of milliseconds in a day CONVERTS that millisecond difference into a number of DAYS",
+    answerIndex: 0,
+    explanation:
+      "This is a standard unit-conversion technique: since the raw difference is in milliseconds, dividing by milliseconds-per-day yields the equivalent difference measured in days.",
+  },
+  {
+    id: "js-230",
+    question:
+      'What does `Date.parse("Aug 9, 1995")` do, and how is it typically used together with `setTime()`, as in `ipoDate.setTime(Date.parse("Aug 9, 1995"));`?',
+    options: [
+      "`Date.parse()` PARSES a date STRING and returns the corresponding NUMBER OF MILLISECONDS since the epoch, which can then be passed directly to `setTime()` to assign that parsed date value to an EXISTING `Date` object",
+      "`Date.parse()` returns a new `Date` object directly, requiring no `setTime()` call",
+      '`Date.parse()` only works with the strict ISO 8601 format, never with forms like `"Aug 9, 1995"`',
+      "`setTime()` is unrelated to `Date.parse()` and can't accept its return value",
+    ],
+    answer:
+      "`Date.parse()` PARSES a date STRING and returns the corresponding NUMBER OF MILLISECONDS since the epoch, which can then be passed directly to `setTime()` to assign that parsed date value to an EXISTING `Date` object",
+    answerIndex: 0,
+    explanation:
+      "This combination is exactly how the `ipoDate` example works: `Date.parse()` converts a string to a millisecond timestamp, and `setTime()` applies that timestamp to update an already-existing `Date` instance.",
+  },
+  {
+    id: "js-231",
+    question:
+      'In the `JSClock()` example, why does the code check `if (temp === "0") { temp = "12"; }` after computing `hour % 12`?',
+    options: [
+      "Because in a 12-HOUR clock display, an `hour % 12` result of `0` (which happens at both midnight and noon, hours `0` and `12`) should be DISPLAYED as `12`, not `0`, to match conventional 12-hour clock formatting",
+      "Because `hour % 12` can never legitimately be `0` and this check catches a bug",
+      "Because this converts the time to 24-hour format instead",
+      "Because midnight should always be hidden from the display entirely",
+    ],
+    answer:
+      "Because in a 12-HOUR clock display, an `hour % 12` result of `0` (which happens at both midnight and noon, hours `0` and `12`) should be DISPLAYED as `12`, not `0`, to match conventional 12-hour clock formatting",
+    answerIndex: 0,
+    explanation:
+      "Since `0 % 12` and `12 % 12` both equal `0`, this check ensures the displayed hour reads `12` (matching how people conventionally read a 12-hour clock) rather than the mathematically-correct-but-unconventional `0`.",
+  },
+  {
+    id: "js-232",
+    question:
+      "How does `JSClock()` determine whether to append 'A.M.' or 'P.M.' to the formatted time string?",
+    options: [
+      'By checking if `hour >= 12` — if TRUE, it appends `" P.M."`; OTHERWISE it appends `" A.M."`',
+      "By checking if `hour === 0` specifically",
+      "By checking the `minute` value instead of `hour`",
+      "It always appends 'A.M.' regardless of the actual hour",
+    ],
+    answer:
+      'By checking if `hour >= 12` — if TRUE, it appends `" P.M."`; OTHERWISE it appends `" A.M."`',
+    answerIndex: 0,
+    explanation:
+      "This conditional expression at the end of `JSClock()` determines the AM/PM suffix based on whether the (0-23 range) hour value has reached the afternoon threshold of 12.",
+  },
+  {
+    id: "js-233",
+    question:
+      "What are the TWO ways to construct a regular expression in JavaScript?",
+    options: [
+      'A REGULAR EXPRESSION LITERAL (pattern enclosed between slashes, e.g. `/ab+c/`), OR calling the `RegExp` CONSTRUCTOR function (e.g. `new RegExp("ab+c")`)',
+      "Only via the `RegExp` constructor; literals don't exist",
+      "Only via literals; there's no constructor function",
+      "Via `String.toRegExp()` or a literal",
+    ],
+    answer:
+      'A REGULAR EXPRESSION LITERAL (pattern enclosed between slashes, e.g. `/ab+c/`), OR calling the `RegExp` CONSTRUCTOR function (e.g. `new RegExp("ab+c")`)',
+    answerIndex: 0,
+    explanation:
+      "Both approaches produce a `RegExp` object, but differ in WHEN the pattern gets compiled and how well they suit dynamic patterns.",
+  },
+  {
+    id: "js-234",
+    question:
+      "What is the key difference in WHEN compilation happens between a regex LITERAL and the `RegExp` CONSTRUCTOR, and when should you prefer the constructor?",
+    options: [
+      "Literals provide COMPILATION when the script LOADS (better performance if the pattern is CONSTANT); the constructor provides RUNTIME compilation, better when the pattern will be CHANGING or comes from another source (like user input)",
+      "Both compile at the exact same time; there's no meaningful difference",
+      "Literals always compile at runtime; the constructor always compiles at load time",
+      "The constructor is always faster regardless of pattern stability",
+    ],
+    answer:
+      "Literals provide COMPILATION when the script LOADS (better performance if the pattern is CONSTANT); the constructor provides RUNTIME compilation, better when the pattern will be CHANGING or comes from another source (like user input)",
+    answerIndex: 0,
+    explanation:
+      "This is the practical guidance: use a literal for a fixed, unchanging pattern known ahead of time; use the constructor when the pattern is dynamic or built from external data.",
+  },
+  {
+    id: "js-235",
+    question:
+      'Given the pattern `/ab*c/`, what does the `*` after `b` mean, and what substring does it match in `"cbbabbbbcdebc"`?',
+    options: [
+      "`*` means '0 or more occurrences of the preceding item' — it matches the substring `\"abbbbc\"`",
+      "`*` means 'exactly one occurrence'; it matches `\"abc\"` only",
+      "`*` is a wildcard matching any single character",
+      "`*` means the pattern must repeat exactly `*` (a fixed literal count) times",
+    ],
+    answer:
+      "`*` means '0 or more occurrences of the preceding item' — it matches the substring `\"abbbbc\"`",
+    answerIndex: 0,
+    explanation:
+      'The `*` quantifier allows zero or more repetitions of the immediately preceding character/group, letting `/ab*c/` match `"ac"`, `"abc"`, `"abbc"`, etc.',
+  },
+  {
+    id: "js-236",
+    question:
+      "What are the FOUR guide categories MDN groups special regex characters/constructs into?",
+    options: [
+      "Assertions, Character classes, Groups and backreferences, and Quantifiers",
+      "Literals, Operators, Flags, and Methods",
+      "Simple, Compound, Complex, and Nested",
+      "Static, Dynamic, Lazy, and Greedy",
+    ],
+    answer:
+      "Assertions, Character classes, Groups and backreferences, and Quantifiers",
+    answerIndex: 0,
+    explanation:
+      "These four categories organize the various special regex syntax elements: boundary/lookaround assertions, character type matchers, grouping/capturing constructs, and repetition counts.",
+  },
+  {
+    id: "js-237",
+    question:
+      "How do you match a special character LITERALLY (e.g. an actual `*` character), rather than as its special regex meaning?",
+    options: [
+      'By ESCAPING it with a preceding BACKSLASH, e.g. `/a\\*b/` to match "a*b" literally — or alternatively, wrapping it in a character class like `/a[*]b/`',
+      "By doubling the character, e.g. `/a**b/`",
+      "By putting it in quotes within the pattern",
+      "Special characters can never be matched literally in JavaScript regex",
+    ],
+    answer:
+      'By ESCAPING it with a preceding BACKSLASH, e.g. `/a\\*b/` to match "a*b" literally — or alternatively, wrapping it in a character class like `/a[*]b/`',
+    answerIndex: 0,
+    explanation:
+      "Backslash-escaping is the primary technique, but MDN also notes that wrapping a special character in a character class (`[...]`) is often a valid alternative.",
+  },
+  {
+    id: "js-238",
+    question:
+      "Why must a literal SLASH (`/`) inside a regex LITERAL (not the constructor) be escaped, e.g. `/\\/example\\/[a-z]+/i`?",
+    options: [
+      "Because an UNESCAPED slash would otherwise TERMINATE the regex literal pattern (since `/` is the literal's delimiter character)",
+      "Because slashes are always invalid inside any regex, even with the constructor",
+      "Because the `i` flag requires all slashes to be escaped",
+      "Slashes never need escaping in a regex literal",
+    ],
+    answer:
+      "Because an UNESCAPED slash would otherwise TERMINATE the regex literal pattern (since `/` is the literal's delimiter character)",
+    answerIndex: 0,
+    explanation:
+      "Since `/` delimits the start/end of a regex literal, any literal slash you want to actually MATCH within the pattern must be escaped to avoid prematurely ending the literal.",
+  },
+  {
+    id: "js-239",
+    question:
+      "In `/[A-Z]:\\\\/` (matching a literal backslash, as in Windows paths like `C:\\`), why are TWO backslashes needed?",
+    options: [
+      "Because to match a LITERAL backslash character, you must ESCAPE the backslash ITSELF — the first backslash escapes the second, so the pattern searches for a single literal backslash",
+      "Because Windows paths always require doubled backslashes at the OS level, unrelated to regex",
+      "Because `\\\\` represents two separate literal backslashes to match, not one",
+      "This is a typo; only one backslash is actually needed",
+    ],
+    answer:
+      "Because to match a LITERAL backslash character, you must ESCAPE the backslash ITSELF — the first backslash escapes the second, so the pattern searches for a single literal backslash",
+    answerIndex: 0,
+    explanation:
+      "Since `\\` is the regex escape character, matching an actual backslash requires escaping it, resulting in `\\\\` in the pattern to represent one literal backslash.",
+  },
+  {
+    id: "js-240",
+    question:
+      'Why do `/a\\*b/` and `new RegExp("a\\\\*b")` create the SAME regular expression, requiring an EXTRA level of backslash-escaping in the string-based constructor form?',
+    options: [
+      "Because when using the `RegExp` CONSTRUCTOR with a STRING, the backslash is ALSO an escape character AT THE STRING LITERAL LEVEL — so you must escape it once for the STRING (`\\\\`) and that escaped result then represents the SINGLE backslash needed for the REGEX escape",
+      "Because the constructor form requires exactly double the escaping for every character, not just backslashes",
+      "Because `new RegExp()` doesn't support escape sequences at all",
+      "This statement is false; both forms actually require identical escaping",
+    ],
+    answer:
+      "Because when using the `RegExp` CONSTRUCTOR with a STRING, the backslash is ALSO an escape character AT THE STRING LITERAL LEVEL — so you must escape it once for the STRING (`\\\\`) and that escaped result then represents the SINGLE backslash needed for the REGEX escape",
+    answerIndex: 0,
+    explanation:
+      "This is a classic 'double escaping' gotcha: string literals and regex patterns both use `\\` as an escape character, so string-constructed regexes need doubled backslashes to represent a single regex-level escape.",
+  },
+  {
+    id: "js-241",
+    question:
+      'What does `RegExp.escape()` do, e.g. `new RegExp(RegExp.escape("a*b"))`?',
+    options: [
+      'It returns a new string where ALL special characters in regex syntax are ESCAPED, letting you safely build a regex that matches a string LITERALLY (e.g. matching the exact text "a*b", not treating `*` as a quantifier)',
+      "It removes all special characters from a string entirely",
+      "It converts a regex pattern into a plain string for display",
+      "It validates whether a string is a syntactically correct regex",
+    ],
+    answer:
+      'It returns a new string where ALL special characters in regex syntax are ESCAPED, letting you safely build a regex that matches a string LITERALLY (e.g. matching the exact text "a*b", not treating `*` as a quantifier)',
+    answerIndex: 0,
+    explanation:
+      "This utility function safely escapes arbitrary (possibly user-provided) strings for safe inclusion in a dynamically-constructed regex pattern, avoiding accidental special-character interpretation.",
+  },
+  {
+    id: "js-242",
+    question:
+      "What does wrapping part of a regex pattern in PARENTHESES do, e.g. `/Chapter (\\d+)\\.\\d*/`?",
+    options: [
+      "It causes that part of the MATCHED SUBSTRING to be REMEMBERED (captured), so it can be RECALLED for later use",
+      "It makes that part of the pattern OPTIONAL",
+      "It has no functional effect and is purely for visual grouping",
+      "It negates the enclosed pattern",
+    ],
+    answer:
+      "It causes that part of the MATCHED SUBSTRING to be REMEMBERED (captured), so it can be RECALLED for later use",
+    answerIndex: 0,
+    explanation:
+      "Parentheses create a CAPTURING GROUP, storing the matched substring for that portion of the pattern, accessible later via backreferences or the match result array.",
+  },
+  {
+    id: "js-243",
+    question:
+      "Which RegExp methods return `true`/`false`, and which return `null` on a mismatch?",
+    options: [
+      "`test()` returns a BOOLEAN (`true`/`false`); `exec()` returns an ARRAY of match info OR `null` on a mismatch",
+      "Both `test()` and `exec()` return booleans",
+      "Both `test()` and `exec()` return `null` on mismatch",
+      "`test()` returns `null` on mismatch; `exec()` returns a boolean",
+    ],
+    answer:
+      "`test()` returns a BOOLEAN (`true`/`false`); `exec()` returns an ARRAY of match info OR `null` on a mismatch",
+    answerIndex: 0,
+    explanation:
+      "These are the two `RegExp.prototype` methods MDN highlights, with clearly different return types for different use cases (simple existence check vs. detailed match info).",
+  },
+  {
+    id: "js-244",
+    question:
+      "When you just want to know WHETHER a pattern is found in a string (without needing detailed match info), which methods does MDN recommend using for speed, and which methods offer more info but slower execution?",
+    options: [
+      "Use `test()` or `search()` for a quick yes/no answer; use `exec()` or `match()` for MORE INFORMATION but slower execution",
+      "Always use `exec()` regardless of the use case, since it's fastest",
+      "Use `replace()` for simple existence checks",
+      "There's no performance distinction between any of these methods",
+    ],
+    answer:
+      "Use `test()` or `search()` for a quick yes/no answer; use `exec()` or `match()` for MORE INFORMATION but slower execution",
+    answerIndex: 0,
+    explanation:
+      "This is the explicit performance-vs-detail tradeoff MDN highlights when choosing between these method pairs.",
+  },
+  {
+    id: "js-245",
+    question:
+      "Comparing `'cdbbdbsbz'.match(/d(b+)d/g)` (returns `[\"dbbd\"]`) with `/d(b+)d/g.exec('cdbbdbsbz')` (returns `['dbbd', 'bb', index: 1, input: 'cdbbdbsbz']`), what key difference does this illustrate?",
+    options: [
+      "With the global (`g`) flag, `match()` returns just the ARRAY of matched STRINGS, while `exec()` (called once) returns a RICHER result including the CAPTURING GROUP (`'bb'`), the match's `index`, and the original `input`",
+      "They always return identical results in every case",
+      "`match()` always returns more detail than `exec()`",
+      "`exec()` never returns capturing group information",
+    ],
+    answer:
+      "With the global (`g`) flag, `match()` returns just the ARRAY of matched STRINGS, while `exec()` (called once) returns a RICHER result including the CAPTURING GROUP (`'bb'`), the match's `index`, and the original `input`",
+    answerIndex: 0,
+    explanation:
+      "This exact comparison is drawn from the page: with a global flag, `match()` collects all whole-match strings, while a single `exec()` call gives one detailed match result including capture groups and position metadata.",
+  },
+  {
+    id: "js-246",
+    question:
+      "What does the `lastIndex` property of a regex object (like `myRe.lastIndex`) track, and under what condition is it actually SET?",
+    options: [
+      "It tracks the INDEX at which to start the NEXT match; it is set ONLY IF the regular expression uses the GLOBAL (`g`) flag",
+      "It always tracks the index of the FIRST match, regardless of flags",
+      "It's set for every regex regardless of flags",
+      "It tracks the total number of matches found so far",
+    ],
+    answer:
+      "It tracks the INDEX at which to start the NEXT match; it is set ONLY IF the regular expression uses the GLOBAL (`g`) flag",
+    answerIndex: 0,
+    explanation:
+      "`lastIndex` is specifically tied to stateful, repeated matching enabled by the `g` flag — without it, this property isn't meaningfully updated.",
+  },
+  {
+    id: "js-247",
+    question:
+      "Why does using a regex created inline (via an object initializer, e.g. `/d(b+)d/g.exec(...)`) WITHOUT assigning it to a variable prevent you from later checking its `lastIndex`?",
+    options: [
+      "Because EVERY occurrence of an inline regex literal is a NEW, SEPARATE regex object — so referencing `/d(b+)d/g.lastIndex` again creates a DIFFERENT object with its own fresh `lastIndex` (starting at `0`), not the SAME object that was just executed",
+      "Because inline regex literals never support the `lastIndex` property at all",
+      "Because `lastIndex` is deprecated and shouldn't be used regardless",
+      "Because global flags disable the `lastIndex` property entirely",
+    ],
+    answer:
+      "Because EVERY occurrence of an inline regex literal is a NEW, SEPARATE regex object — so referencing `/d(b+)d/g.lastIndex` again creates a DIFFERENT object with its own fresh `lastIndex` (starting at `0`), not the SAME object that was just executed",
+    answerIndex: 0,
+    explanation:
+      "This is exactly the pitfall demonstrated: assigning the regex to a variable first (`const myRe = /d(b+)d/g;`) ensures you're referencing the SAME object across calls; inline literals create fresh instances each time they're written.",
+  },
+  {
+    id: "js-248",
+    question: "What does the `g` flag do, and what does the `i` flag do?",
+    options: [
+      "`g` enables a GLOBAL search (find all matches, not just the first); `i` enables CASE-INSENSITIVE search",
+      "`g` enables case-insensitive search; `i` enables global search",
+      "`g` matches only the FIRST occurrence; `i` matches ALL occurrences",
+      "Both flags do the same thing: enable multiline matching",
+    ],
+    answer:
+      "`g` enables a GLOBAL search (find all matches, not just the first); `i` enables CASE-INSENSITIVE search",
+    answerIndex: 0,
+    explanation:
+      "These are two of the most commonly used regex flags, each corresponding to a readable property (`global` and `ignoreCase` respectively) on the resulting `RegExp` object.",
+  },
+  {
+    id: "js-249",
+    question:
+      "What does the `m` (multiline) flag change about how `^` and `$` behave?",
+    options: [
+      "Without `m`, `^`/`$` match the start/end of the ENTIRE string; WITH `m`, they match the start/end of EACH LINE within a multiline input string instead",
+      "The `m` flag has no effect on `^`/`$`, only on `.`",
+      "The `m` flag disables `^`/`$` entirely",
+      "The `m` flag makes `^`/`$` match only the very middle of the string",
+    ],
+    answer:
+      "Without `m`, `^`/`$` match the start/end of the ENTIRE string; WITH `m`, they match the start/end of EACH LINE within a multiline input string instead",
+    answerIndex: 0,
+    explanation:
+      "This flag is essential for line-by-line anchoring in multiline text, rather than only matching at the very beginning/end of the whole input.",
+  },
+  {
+    id: "js-250",
+    question:
+      "Once a regex has been CREATED (e.g. `const re = /pattern/flags;`), can its flags be ADDED or REMOVED later?",
+    options: [
+      "No — 'the flags are an INTEGRAL PART of a regular expression. They CANNOT be added or removed later.'",
+      "Yes, flags can be freely modified at any time via a `.setFlags()` method",
+      "Yes, but only the `g` flag can be changed after creation",
+      "Flags can be changed, but only by re-assigning the whole variable to a NEW literal with the SAME pattern (this is technically true but not what MDN states — MDN says flags are fixed)",
+    ],
+    answer:
+      "No — 'the flags are an INTEGRAL PART of a regular expression. They CANNOT be added or removed later.'",
+    answerIndex: 0,
+    explanation:
+      "Flags are baked into the regex at creation time and are immutable afterward — to change flags, you must create an entirely new `RegExp` instance.",
+  },
+  {
+    id: "js-251",
+    question:
+      "When you call `exec()` REPEATEDLY on the SAME global-flagged regex object against the SAME string (e.g. `re.exec(str)` called multiple times), what happens, and what does it return once all matches are exhausted?",
+    options: [
+      "Each call returns the NEXT match iteratively (advancing via `lastIndex`), and once there are no more matches, it returns `null`",
+      "Each call returns ALL matches every time, identically",
+      "Only the first call ever returns a match; subsequent calls always throw",
+      "It returns an array containing every match on the FIRST call already",
+    ],
+    answer:
+      "Each call returns the NEXT match iteratively (advancing via `lastIndex`), and once there are no more matches, it returns `null`",
+    answerIndex: 0,
+    explanation:
+      "This is the stateful, iterative behavior of `exec()` with the `g` flag — contrasted with `match()`, which instead returns ALL matches at once in a single call (without per-match position info).",
+  },
+  {
+    id: "js-252",
+    question:
+      'What does the `u` ("unicode") flag enable, and what specific feature does MDN highlight as important within unicode mode?',
+    options: [
+      "It creates regular expressions supporting matching against UNICODE text, treating the pattern as a sequence of UNICODE CODE POINTS; an important enabled feature is UNICODE PROPERTY ESCAPES (e.g. `\\p{L}` to match any Unicode 'letter')",
+      "It converts all matches to uppercase automatically",
+      "It disables case sensitivity permanently",
+      "It only affects how the regex is displayed in error messages",
+    ],
+    answer:
+      "It creates regular expressions supporting matching against UNICODE text, treating the pattern as a sequence of UNICODE CODE POINTS; an important enabled feature is UNICODE PROPERTY ESCAPES (e.g. `\\p{L}` to match any Unicode 'letter')",
+    answerIndex: 0,
+    explanation:
+      "The `u` flag changes how the regex engine interprets and processes the pattern with respect to Unicode code points, unlocking features like `\\p{...}` Unicode property escapes.",
+  },
 ]
